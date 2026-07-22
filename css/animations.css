@@ -1,0 +1,204 @@
+/* ==========================================================================
+   PONDOK PESANTREN BAIRUHA - ULTRA-MODERN ANIMATIONS & WOW EFFECTS
+   ========================================================================== */
+
+/* 1. Scroll Reveal Animation */
+.reveal-up {
+  opacity: 0;
+  transform: translateY(40px) scale(0.97);
+  transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1), transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: opacity, transform;
+}
+
+.reveal-up.active {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
+.reveal-left {
+  opacity: 0;
+  transform: translateX(-50px);
+  transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1), transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.reveal-left.active {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+.reveal-right {
+  opacity: 0;
+  transform: translateX(50px);
+  transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1), transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.reveal-right.active {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+/* Stagger Delays */
+.delay-100 { transition-delay: 100ms; }
+.delay-200 { transition-delay: 200ms; }
+.delay-300 { transition-delay: 300ms; }
+.delay-400 { transition-delay: 400ms; }
+.delay-500 { transition-delay: 500ms; }
+
+/* 2. Floating & Orbit Keyframes */
+@keyframes floatY {
+  0%, 100% { transform: translateY(0px) rotate(0deg); }
+  50% { transform: translateY(-14px) rotate(1deg); }
+}
+
+@keyframes floatYReverse {
+  0%, 100% { transform: translateY(0px) rotate(0deg); }
+  50% { transform: translateY(12px) rotate(-1deg); }
+}
+
+.float-slow {
+  animation: floatY 5s ease-in-out infinite;
+}
+
+.float-fast {
+  animation: floatYReverse 3.8s ease-in-out infinite;
+}
+
+/* 3. Glowing Pulse Effects */
+@keyframes goldGlowPulse {
+  0% {
+    box-shadow: 0 0 0 0 rgba(212, 175, 55, 0.5), 0 10px 25px rgba(212, 175, 55, 0.3);
+  }
+  70% {
+    box-shadow: 0 0 0 18px rgba(212, 175, 55, 0), 0 15px 35px rgba(212, 175, 55, 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(212, 175, 55, 0), 0 10px 25px rgba(212, 175, 55, 0.3);
+  }
+}
+
+.pulse-gold {
+  animation: goldGlowPulse 2.8s infinite;
+}
+
+@keyframes emeraldGlowPulse {
+  0% {
+    box-shadow: 0 0 0 0 rgba(34, 153, 117, 0.5);
+  }
+  70% {
+    box-shadow: 0 0 0 16px rgba(34, 153, 117, 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(34, 153, 117, 0);
+  }
+}
+
+.pulse-emerald {
+  animation: emeraldGlowPulse 3s infinite;
+}
+
+/* 4. Animated Gradient Text */
+@keyframes gradientTextShift {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+.gradient-text-animated {
+  background: linear-gradient(135deg, #ffffff 0%, #ffe082 30%, #d4af37 60%, #ffffff 100%);
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: gradientTextShift 6s ease infinite;
+}
+
+/* 5. Animated Gradient Border for Cards */
+@keyframes rotateBorderGradient {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+.animated-border-card {
+  position: relative;
+  z-index: 1;
+  overflow: hidden;
+}
+
+.animated-border-card::before {
+  content: '';
+  position: absolute;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background: conic-gradient(transparent, rgba(212, 175, 55, 0.6), transparent 30%);
+  animation: rotateBorderGradient 6s linear infinite;
+  z-index: -2;
+}
+
+.animated-border-card::after {
+  content: '';
+  position: absolute;
+  inset: 2px;
+  background: var(--bg-surface);
+  border-radius: calc(var(--radius-lg) - 2px);
+  z-index: -1;
+}
+
+/* 6. Light Sweep / Shimmer Effect */
+@keyframes sweepLight {
+  0% { transform: translateX(-150%) skewX(-25deg); }
+  100% { transform: translateX(250%) skewX(-25deg); }
+}
+
+.shimmer-effect {
+  position: relative;
+  overflow: hidden;
+}
+
+.shimmer-effect::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 60%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.25), transparent);
+  transform: translateX(-150%) skewX(-25deg);
+}
+
+.shimmer-effect:hover::after {
+  animation: sweepLight 1.2s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* 7. Spin Slow Decorative */
+@keyframes spinContinuous {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+.spin-slow {
+  animation: spinContinuous 25s linear infinite;
+}
+
+/* 8. Ripple Effect for Buttons */
+.ripple-btn {
+  position: relative;
+  overflow: hidden;
+}
+
+.ripple-btn .ripple-circle {
+  position: absolute;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.4);
+  transform: scale(0);
+  animation: rippleAnim 0.6s linear;
+  pointer-events: none;
+}
+
+@keyframes rippleAnim {
+  to {
+    transform: scale(4);
+    opacity: 0;
+  }
+}
+
