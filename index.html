@@ -163,9 +163,183 @@
       to { transform: translateX(280%) skewX(-20deg); }
     }
   </style>
+  <!-- Enhanced Animations, Drawer & Responsive Styles -->
+  <style>
+    /* ===== DRAWER OVERLAY BACKDROP ===== */
+    #drawerOverlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.6);
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+      z-index: 1045;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.35s ease;
+    }
+    #drawerOverlay.active {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    /* ===== STAGGERED MOBILE NAV ITEMS ===== */
+    .mobile-nav-item {
+      opacity: 0;
+      transform: translateX(30px);
+      transition: opacity 0.35s ease, transform 0.4s cubic-bezier(0.16,1,0.3,1);
+    }
+    .drawer-open .mobile-nav-item {
+      opacity: 1;
+      transform: translateX(0);
+    }
+    .mobile-nav-item:nth-child(1) { transition-delay: 120ms; }
+    .mobile-nav-item:nth-child(2) { transition-delay: 190ms; }
+    .mobile-nav-item:nth-child(3) { transition-delay: 260ms; }
+    .mobile-nav-item:nth-child(4) { transition-delay: 330ms; }
+    .mobile-nav-item:nth-child(5) { transition-delay: 400ms; }
+    .mobile-nav-item:nth-child(6) { transition-delay: 470ms; }
+    .drawer-closing .mobile-nav-item {
+      opacity: 0 !important;
+      transform: translateX(30px) !important;
+      transition-delay: 0ms !important;
+      transition-duration: 0.15s !important;
+    }
+
+    /* ===== HAMBURGER BUTTON ===== */
+    #hamburgerBtn {
+      display: none;
+    }
+    @media (max-width: 1023px) {
+      #hamburgerBtn {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 42px;
+        height: 42px;
+        border-radius: 10px;
+        transition: background 0.25s ease;
+      }
+      #hamburgerBtn:hover {
+        background: rgba(255,255,255,0.12);
+      }
+      #mainNav.scrolled #hamburgerBtn:hover {
+        background: rgba(0,0,0,0.06);
+      }
+    }
+
+    /* ===== DRAWER TRANSITION (RIGHT SLIDE) ===== */
+    #mobileDrawer {
+      transition: transform 0.4s cubic-bezier(0.4,0,0.2,1), opacity 0.3s ease !important;
+    }
+
+    /* ===== SUBTLE IMAGE ZOOM ON SCROLL ===== */
+    .img-zoom-wrap {
+      overflow: hidden;
+      border-radius: inherit;
+    }
+    .img-zoom-wrap img,
+    .img-zoom-wrap svg {
+      transition: transform 1.8s cubic-bezier(0.16,1,0.3,1);
+      will-change: transform;
+    }
+    .img-zoom-wrap.zoomed img,
+    .img-zoom-wrap.zoomed svg {
+      transform: scale(1.05);
+    }
+
+    /* ===== REVEAL SCALE VARIANT ===== */
+    .reveal-scale {
+      opacity: 0;
+      transform: translateY(24px) scale(0.97);
+      transition: opacity 0.7s cubic-bezier(0.16,1,0.3,1), transform 0.7s cubic-bezier(0.16,1,0.3,1);
+    }
+    .reveal-scale.visible {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+
+    /* Extended stagger delays */
+    .stagger-6 { transition-delay: 600ms; }
+    .stagger-7 { transition-delay: 700ms; }
+    .stagger-8 { transition-delay: 800ms; }
+
+    /* ===== PAGE TRANSITION OVERLAY ===== */
+    #pageTransition {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      background: linear-gradient(135deg, #021a13 0%, #064e3b 100%);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.35s ease;
+    }
+
+    /* ===== PAGE LOAD ENTRY ANIMATION ===== */
+    main {
+      animation: pageEnter 0.55s cubic-bezier(0.16,1,0.3,1) both;
+    }
+    @keyframes pageEnter {
+      from { opacity: 0; transform: translateY(12px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ===== MOBILE RESPONSIVE FIXES ===== */
+    @media (max-width: 768px) {
+      /* Hero sizing */
+      #beranda { min-height: 100svh; }
+      #beranda h1 { font-size: 1.65rem !important; line-height: 1.2 !important; }
+      #beranda .font-arabic { font-size: 1rem !important; }
+
+      /* About section - quote card reflow */
+      #tentang .relative.reveal > div[class*="absolute"][class*="bottom"] {
+        position: relative !important;
+        bottom: auto !important;
+        right: auto !important;
+        left: auto !important;
+        margin-top: 1rem;
+        max-width: 100% !important;
+      }
+
+      /* Reduce section vertical padding */
+      #tentang, #program, #fasilitas, #galeri, #psb, #kontak {
+        padding-top: 3rem !important;
+        padding-bottom: 3rem !important;
+      }
+    }
+
+    @media (max-width: 640px) {
+      /* Stats bar compact sizing */
+      section.relative.z-20 .grid {
+        gap: 0.75rem !important;
+        padding: 1rem !important;
+      }
+      section.relative.z-20 .w-14 {
+        width: 2.25rem !important;
+        height: 2.25rem !important;
+        font-size: 0.875rem !important;
+        border-radius: 0.625rem !important;
+      }
+      section.relative.z-20 .text-3xl {
+        font-size: 1.25rem !important;
+      }
+      section.relative.z-20 .text-lg {
+        font-size: 0.625rem !important;
+      }
+      section.relative.z-20 .text-sm {
+        font-size: 0.65rem !important;
+      }
+    }
+
+    @media (max-width: 480px) {
+      #beranda h1 { font-size: 1.35rem !important; }
+    }
+  </style>
 </head>
 
 <body class="font-sans bg-white text-gray-800 antialiased overflow-x-hidden">
+
+  <!-- Page Transition Overlay -->
+  <div id="pageTransition"></div>
 
   <!-- ===== SCROLL PROGRESS BAR ===== -->
   <div id="scrollProgress" class="fixed top-0 left-0 h-[3px] z-[1002] bg-gradient-to-r from-emerald-600 via-gold-400 to-gold-300" style="width:0%;"></div>
@@ -198,20 +372,17 @@
           <a href="#kontak"   class="nav-link-item text-sm font-semibold text-white/90 hover:text-gold-300 transition-colors">Kontak</a>
         </div>
 
-        <!-- CTA + Hamburger -->
-        <!-- <div class="flex items-center gap-3">
-          <a href="#psb" class="hidden sm:inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-gradient-to-r from-gold-400 to-gold-600 text-emerald-950 text-sm font-bold shadow-lg shadow-gold-400/30 hover:shadow-gold-400/50 hover:-translate-y-0.5 transition-all btn-shimmer animate-pulse-gold">
-            <i class="fas fa-user-plus text-xs"></i> Daftar PSB
-          </a>
-          <button id="hamburgerBtn" class="lg:hidden hamburger-icon text-white text-xl p-2" aria-label="Toggle Menu">
-            <i class="fas fa-bars"></i>
-          </button>
-        </div> -->
+        <!-- Hamburger Toggle (Mobile) -->
+        <button id="hamburgerBtn" class="hamburger-icon text-white text-xl" aria-label="Toggle Menu">
+          <i class="fas fa-bars"></i>
+        </button>
       </div>
     </div>
 
-    <!-- Redesigned Fullscreen Mobile Drawer -->
-    <div id="mobileDrawer" class="lg:hidden fixed inset-0 top-0 left-0 w-full h-screen bg-emerald-950/98 backdrop-blur-2xl z-[1050] flex flex-col justify-between p-6 -translate-x-full opacity-0 pointer-events-none transition-all duration-300">
+    <!-- Drawer Overlay Backdrop -->
+    <div id="drawerOverlay" class="lg:hidden"></div>
+    <!-- Off-Canvas Mobile Drawer (Right Side) -->
+    <div id="mobileDrawer" class="lg:hidden fixed top-0 right-0 w-[82%] max-w-[340px] h-screen bg-emerald-950/98 backdrop-blur-2xl z-[1050] flex flex-col justify-between p-6 translate-x-full opacity-0 pointer-events-none">
       <!-- Drawer Header Bar -->
       <div class="flex items-center justify-between border-b border-white/10 pb-5">
         <a href="#beranda" class="flex items-center gap-3 mobile-nav-link">
@@ -229,18 +400,19 @@
       </div>
 
       <!-- Drawer Menu Links -->
-      <div class="flex flex-col items-center justify-center gap-6 my-auto py-8">
-        <a href="#beranda" class="text-xl font-bold text-white/90 hover:text-gold-300 transition-colors mobile-nav-link flex items-center gap-3"><i class="fas fa-home text-gold-400 text-base"></i> Beranda</a>
-        <a href="#tentang" class="text-xl font-bold text-white/90 hover:text-gold-300 transition-colors mobile-nav-link flex items-center gap-3"><i class="fas fa-info-circle text-gold-400 text-base"></i> Tentang Bairuha</a>
-        <a href="#program" class="text-xl font-bold text-white/90 hover:text-gold-300 transition-colors mobile-nav-link flex items-center gap-3"><i class="fas fa-graduation-cap text-gold-400 text-base"></i> Program Unggulan</a>
-        <a href="#fasilitas" class="text-xl font-bold text-white/90 hover:text-gold-300 transition-colors mobile-nav-link flex items-center gap-3"><i class="fas fa-building text-gold-400 text-base"></i> Fasilitas Pondok</a>
-        <a href="#galeri" class="text-xl font-bold text-white/90 hover:text-gold-300 transition-colors mobile-nav-link flex items-center gap-3"><i class="fas fa-images text-gold-400 text-base"></i> Galeri Santri</a>
-        <a href="#kontak" class="text-xl font-bold text-white/90 hover:text-gold-300 transition-colors mobile-nav-link flex items-center gap-3"><i class="fas fa-envelope text-gold-400 text-base"></i> Kontak Kami</a>
+      <!-- Staggered Menu Items -->
+      <div id="mobileNavItems" class="flex flex-col items-start justify-center gap-5 my-auto py-8">
+        <a href="#beranda" class="mobile-nav-item text-xl font-bold text-white/90 hover:text-gold-300 transition-colors mobile-nav-link flex items-center gap-3"><i class="fas fa-home text-gold-400 text-base"></i> Beranda</a>
+        <a href="#tentang" class="mobile-nav-item text-xl font-bold text-white/90 hover:text-gold-300 transition-colors mobile-nav-link flex items-center gap-3"><i class="fas fa-info-circle text-gold-400 text-base"></i> Tentang Bairuha</a>
+        <a href="#program" class="mobile-nav-item text-xl font-bold text-white/90 hover:text-gold-300 transition-colors mobile-nav-link flex items-center gap-3"><i class="fas fa-graduation-cap text-gold-400 text-base"></i> Program Unggulan</a>
+        <a href="#fasilitas" class="mobile-nav-item text-xl font-bold text-white/90 hover:text-gold-300 transition-colors mobile-nav-link flex items-center gap-3"><i class="fas fa-building text-gold-400 text-base"></i> Fasilitas Pondok</a>
+        <a href="#galeri" class="mobile-nav-item text-xl font-bold text-white/90 hover:text-gold-300 transition-colors mobile-nav-link flex items-center gap-3"><i class="fas fa-images text-gold-400 text-base"></i> Galeri Santri</a>
+        <a href="#kontak" class="mobile-nav-item text-xl font-bold text-white/90 hover:text-gold-300 transition-colors mobile-nav-link flex items-center gap-3"><i class="fas fa-envelope text-gold-400 text-base"></i> Kontak Kami</a>
       </div>
 
       <!-- Drawer Bottom Actions -->
       <div class="border-t border-white/10 pt-5 flex flex-col gap-3">
-        <a href="#psb" class="w-full py-3.5 rounded-full bg-gradient-to-r from-gold-400 to-gold-600 text-emerald-950 font-bold text-center text-sm shadow-xl flex items-center justify-center gap-2 mobile-nav-link btn-shimmer">
+        <a href="#psb" class="mobile-nav-item w-full py-3.5 rounded-full bg-gradient-to-r from-gold-400 to-gold-600 text-emerald-950 font-bold text-center text-sm shadow-xl flex items-center justify-center gap-2 mobile-nav-link btn-shimmer" style="transition-delay: 580ms;">
           <i class="fas fa-user-plus"></i> Pendaftaran Santri Baru (PSB)
         </a>
       </div>
@@ -343,7 +515,7 @@
                 </div>
                 <div>
                   <div class="text-sm font-bold text-white">Akreditasi A</div>
-                  <div class="text-xs text-gold-200/70">SMP &amp; SMA IT</div>
+                  <div class="text-xs text-gold-200/70">SD, SMP &amp; SMA IT</div>
                 </div>
               </div>
             </div>
@@ -403,7 +575,7 @@
 
           <!-- Image / Illustration Side -->
           <div class="relative reveal">
-            <div class="rounded-3xl overflow-hidden shadow-2xl shadow-emerald-900/10 border border-gray-100">
+            <div class="rounded-3xl overflow-hidden shadow-2xl shadow-emerald-900/10 border border-gray-100 img-zoom-wrap">
               <svg viewBox="0 0 500 560" fill="none" class="w-full">
                 <rect width="500" height="560" fill="#064e3b"/>
                 <circle cx="250" cy="220" r="110" fill="#065f46"/>
@@ -576,7 +748,7 @@
          PSB / PENDAFTARAN SANTRI BARU
          ======================================================================== -->
     <section id="psb" class="py-24 lg:py-32 bg-gradient-to-br from-emerald-900 via-emerald-800 to-emerald-950 text-white relative overflow-hidden">
-      <div class="absolute inset-0 opacity-20" style="background-image: radial-gradient(rgba(212,175,55,0.2) 1px, transparent 1px); background-size: 28px 28px;"></div>
+      <!-- <div class="absolute inset-0 opacity-20" style="background-image: radial-gradient(rgba(212,175,55,0.2) 1px, transparent 1px); background-size: 28px 28px;"></div>
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         <div class="grid lg:grid-cols-2 gap-16 items-center">
 
@@ -588,7 +760,7 @@
             <p class="text-white/75 mb-8">Bergabunglah menjadi keluarga besar Ponpes Bairuha. Kuota terbatas untuk menjaga kualitas pengajaran.</p>
 
             <div class="space-y-5 mb-8">
-              <!-- <div class="flex items-start gap-4"><div class="w-10 h-10 rounded-full bg-gold-400 text-emerald-950 font-extrabold flex items-center justify-center shrink-0 shadow-lg shadow-gold-400/30">1</div><div><h5 class="font-bold mb-0.5">Pendaftaran Online</h5><p class="text-sm text-white/65">Isi formulir via tombol di website ini.</p></div></div> -->
+              <div class="flex items-start gap-4"><div class="w-10 h-10 rounded-full bg-gold-400 text-emerald-950 font-extrabold flex items-center justify-center shrink-0 shadow-lg shadow-gold-400/30">1</div><div><h5 class="font-bold mb-0.5">Pendaftaran Online</h5><p class="text-sm text-white/65">Isi formulir via tombol di website ini.</p></div></div>
               <div class="flex items-start gap-4"><div class="w-10 h-10 rounded-full bg-gold-400 text-emerald-950 font-extrabold flex items-center justify-center shrink-0 shadow-lg shadow-gold-400/30">2</div><div><h5 class="font-bold mb-0.5">Tes Seleksi</h5><p class="text-sm text-white/65">Tes membaca Al-Qur'an &amp; wawancara.</p></div></div>
               <div class="flex items-start gap-4"><div class="w-10 h-10 rounded-full bg-gold-400 text-emerald-950 font-extrabold flex items-center justify-center shrink-0 shadow-lg shadow-gold-400/30">3</div><div><h5 class="font-bold mb-0.5">Pengumuman</h5><p class="text-sm text-white/65">Hasil diumumkan transparan via portal.</p></div></div>
               <div class="flex items-start gap-4"><div class="w-10 h-10 rounded-full bg-gold-400 text-emerald-950 font-extrabold flex items-center justify-center shrink-0 shadow-lg shadow-gold-400/30">4</div><div><h5 class="font-bold mb-0.5">Daftar Ulang &amp; Masuk Asrama</h5><p class="text-sm text-white/65">Administrasi &amp; penyambutan santri baru.</p></div></div>
@@ -597,10 +769,10 @@
             <button class="open-psb-modal px-8 py-3.5 rounded-full bg-gradient-to-r from-gold-400 to-gold-600 text-emerald-950 font-bold text-sm shadow-xl shadow-gold-500/30 hover:shadow-gold-500/50 hover:-translate-y-1 transition-all btn-shimmer">
               <i class="fas fa-edit mr-2"></i> Isi Formulir PSB Sekarang
             </button>
-          </div>
+          </div> -->
 
           <!-- PSB Info Card -->
-          <div class="bg-white/[0.07] backdrop-blur-xl border border-white/15 rounded-3xl p-8 shadow-2xl reveal stagger-2">
+          <!-- <div class="bg-white/[0.07] backdrop-blur-xl border border-white/15 rounded-3xl p-8 shadow-2xl reveal stagger-2">
             <h3 class="text-2xl font-extrabold text-center mb-3">Jadwal Gelombang PSB</h3>
             <div class="text-center mb-6">
               <span class="px-4 py-1.5 rounded-full bg-gold-400/15 border border-gold-400/30 text-gold-300 text-xs font-bold uppercase">Gelombang 1 Dibuka</span>
@@ -625,7 +797,7 @@
           </div>
 
         </div>
-      </div>
+      </div> -->
     </section>
 
     <!-- ========================================================================
@@ -643,8 +815,7 @@
 
           <!-- Map Embed -->
           <div class="rounded-3xl overflow-hidden shadow-lg border border-gray-100 min-h-[400px]">
-            <iframe
-              <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3988.861751091568!2d116.84957337496554!3d-1.2546654987333883!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x2df1478d9692d3a3%3A0x9b576457262f41c0!2sBairuha%20Islamic%20Boarding%20School%20Balikpapan%20(LDII)!5e0!3m2!1sen!2sid!4v1784752461453!5m2!1sen!2sid" 
+            <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3988.861751091568!2d116.84957337496554!3d-1.2546654987333883!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x2df1478d9692d3a3%3A0x9b576457262f41c0!2sBairuha%20Islamic%20Boarding%20School%20Balikpapan%20(LDII)!5e0!3m2!1sen!2sid!4v1784752461453!5m2!1sen!2sid" 
               width="100%" height="100%" style="border:0; min-height:400px;" allowfullscreen="" loading="lazy"
               referrerpolicy="no-referrer-when-downgrade" class="w-full h-full">
             </iframe>
@@ -953,23 +1124,37 @@
     const hamburgerBtn = document.getElementById('hamburgerBtn');
     const closeDrawerBtn = document.getElementById('closeMobileDrawerBtn');
     const drawer = document.getElementById('mobileDrawer');
+    const drawerOverlay = document.getElementById('drawerOverlay');
 
     function openDrawer() {
       if (!drawer) return;
-      drawer.classList.remove('-translate-x-full', 'opacity-0', 'pointer-events-none');
+      drawer.classList.remove('translate-x-full', 'opacity-0', 'pointer-events-none');
       drawer.classList.add('translate-x-0', 'opacity-100', 'pointer-events-auto');
+      if (drawerOverlay) drawerOverlay.classList.add('active');
       document.body.style.overflow = 'hidden';
+      // Trigger staggered menu items
+      requestAnimationFrame(() => {
+        drawer.classList.add('drawer-open');
+        drawer.classList.remove('drawer-closing');
+      });
     }
 
     function closeDrawer() {
       if (!drawer) return;
-      drawer.classList.remove('translate-x-0', 'opacity-100', 'pointer-events-auto');
-      drawer.classList.add('-translate-x-full', 'opacity-0', 'pointer-events-none');
+      drawer.classList.add('drawer-closing');
+      drawer.classList.remove('drawer-open');
+      if (drawerOverlay) drawerOverlay.classList.remove('active');
+      setTimeout(() => {
+        drawer.classList.remove('translate-x-0', 'opacity-100', 'pointer-events-auto');
+        drawer.classList.add('translate-x-full', 'opacity-0', 'pointer-events-none');
+        drawer.classList.remove('drawer-closing');
+      }, 100);
       document.body.style.overflow = '';
     }
 
     if (hamburgerBtn) hamburgerBtn.addEventListener('click', openDrawer);
     if (closeDrawerBtn) closeDrawerBtn.addEventListener('click', closeDrawer);
+    if (drawerOverlay) drawerOverlay.addEventListener('click', closeDrawer);
 
     document.querySelectorAll('.mobile-nav-link').forEach(link => {
       link.addEventListener('click', closeDrawer);
@@ -1109,6 +1294,86 @@
 
       document.getElementById('psbForm').reset();
       closeModal();
+    });
+
+    // ——— Staggered Grid Children Animation ———
+    const staggerContainers = ['#programGridContainer', '#fasilitasGridContainer', '#galeriGridContainer', '#mengenalGridContainer'];
+    const staggerGridObserver = new IntersectionObserver(entries => {
+      entries.forEach(e => {
+        if (e.isIntersecting) {
+          Array.from(e.target.children).forEach((child, i) => {
+            child.style.opacity = '0';
+            child.style.transform = 'translateY(24px) scale(0.97)';
+            child.style.transition = 'opacity 0.6s cubic-bezier(0.16,1,0.3,1) ' + (i * 130) + 'ms, transform 0.6s cubic-bezier(0.16,1,0.3,1) ' + (i * 130) + 'ms';
+            requestAnimationFrame(() => {
+              requestAnimationFrame(() => {
+                child.style.opacity = '1';
+                child.style.transform = 'translateY(0) scale(1)';
+              });
+            });
+          });
+          staggerGridObserver.unobserve(e.target);
+        }
+      });
+    }, { threshold: 0.05 });
+
+    staggerContainers.forEach(sel => {
+      const el = document.querySelector(sel);
+      if (el) {
+        const preHide = () => {
+          Array.from(el.children).forEach(child => {
+            child.style.opacity = '0';
+            child.style.transform = 'translateY(24px) scale(0.97)';
+          });
+        };
+        const waitForContent = new MutationObserver(() => {
+          if (el.children.length > 0) {
+            preHide();
+            staggerGridObserver.observe(el);
+            waitForContent.disconnect();
+          }
+        });
+        waitForContent.observe(el, { childList: true });
+        if (el.children.length > 0) { preHide(); staggerGridObserver.observe(el); }
+      }
+    });
+
+    // ——— Subtle Image Zoom on Scroll ———
+    const zoomObserver = new IntersectionObserver(entries => {
+      entries.forEach(e => {
+        if (e.isIntersecting) e.target.classList.add('zoomed');
+      });
+    }, { threshold: 0.2 });
+    document.querySelectorAll('.img-zoom-wrap').forEach(el => zoomObserver.observe(el));
+
+    // ——— Reveal-Scale Observer ———
+    document.querySelectorAll('.reveal-scale').forEach(el => observer.observe(el));
+
+    // ——— Page Transition for Section Navigation ———
+    const pageTransition = document.getElementById('pageTransition');
+    document.querySelectorAll('a[href^="#"]').forEach(link => {
+      link.addEventListener('click', function(e) {
+        // Skip for modal triggers
+        if (this.classList.contains('open-psb-modal')) return;
+        const targetId = this.getAttribute('href');
+        if (!targetId || targetId === '#') return;
+        const targetEl = document.querySelector(targetId);
+        if (!targetEl) return;
+        e.preventDefault();
+        if (pageTransition) {
+          pageTransition.style.transition = 'opacity 0.18s ease-in';
+          pageTransition.style.opacity = '0.55';
+          pageTransition.style.pointerEvents = 'auto';
+          setTimeout(() => {
+            targetEl.scrollIntoView({ behavior: 'auto' });
+            pageTransition.style.transition = 'opacity 0.4s ease-out';
+            pageTransition.style.opacity = '0';
+            pageTransition.style.pointerEvents = 'none';
+          }, 200);
+        } else {
+          targetEl.scrollIntoView({ behavior: 'smooth' });
+        }
+      });
     });
 
   });
