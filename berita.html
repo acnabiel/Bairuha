@@ -1,0 +1,1969 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Portal Berita & Kabar Santri | Pondok Pesantren Bairuha Balikpapan</title>
+  <meta name="description" content="Portal Berita Resmi Pondok Pesantren Bairuha Balikpapan. Dapatkan informasi terbaru seputar kegiatan santri, prestasi nasional, pengumuman PPDB, dan kajian keislaman.">
+  <meta name="keywords" content="berita pesantren, kabar bairuha, pondok pesantren bairuha, prestasi santri, khotmil quran, ppdb bairuha">
+  <meta name="author" content="Tim Media Pondok Pesantren Bairuha">
+
+  <!-- Open Graph -->
+  <meta property="og:title" content="Portal Berita & Kabar Santri - Ponpes Bairuha">
+  <meta property="og:description" content="Kabar terbaru, prestasi santri, dan pengumuman resmi Pondok Pesantren Bairuha Balikpapan.">
+  <meta property="og:type" content="website">
+
+  <!-- Favicon -->
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>📰</text></svg>">
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            emerald: {
+              950: '#021a13',
+            },
+            gold: {
+              50:  '#fdf9e8',
+              100: '#fbf0c3',
+              200: '#f7e08a',
+              300: '#f2cc4d',
+              400: '#e8b828',
+              500: '#d4a017',
+              600: '#b07c10',
+              700: '#8c5b10',
+              800: '#734a14',
+              900: '#623d17',
+            },
+          },
+          fontFamily: {
+            sans: ['Plus Jakarta Sans', 'system-ui', 'sans-serif'],
+            arabic: ['Amiri', 'serif'],
+          },
+          animation: {
+            'marquee': 'marquee 28s linear infinite',
+            'pulse-subtle': 'pulseSubtle 2s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+            'float': 'float 4s ease-in-out infinite',
+          },
+          keyframes: {
+            marquee: {
+              '0%': { transform: 'translateX(0%)' },
+              '100%': { transform: 'translateX(-50%)' },
+            },
+            pulseSubtle: {
+              '0%, 100%': { opacity: 1 },
+              '50%': { opacity: 0.6 },
+            },
+            float: {
+              '0%, 100%': { transform: 'translateY(0px)' },
+              '50%': { transform: 'translateY(-6px)' },
+            }
+          },
+        },
+      },
+    }
+  </script>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <!-- Font Awesome 6 -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+  <style>
+    /* Scroll Progress */
+    #scrollProgress { transition: width 0.08s linear; }
+
+    /* Navbar Glass Transition */
+    #mainNav {
+      transition: background 0.35s ease, box-shadow 0.35s ease, backdrop-filter 0.35s ease;
+    }
+    #mainNav.scrolled {
+      background: rgba(255,255,255,0.92);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      box-shadow: 0 4px 30px rgba(0,0,0,0.06);
+    }
+    #mainNav.scrolled .nav-brand-title { color: #064e3b; }
+    #mainNav.scrolled .nav-brand-sub { color: #b07c10; }
+    #mainNav.scrolled .nav-link-item { color: #1e3a30; }
+    #mainNav.scrolled .nav-link-item:hover { color: #047857; }
+    #mainNav.scrolled .hamburger-icon { color: #064e3b; }
+
+    /* Mobile Drawer */
+    #drawerOverlay {
+      position: fixed; inset: 0; background: rgba(0,0,0,0.65);
+      backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
+      z-index: 1045; opacity: 0; pointer-events: none; transition: opacity 0.35s ease;
+    }
+    #drawerOverlay.active { opacity: 1; pointer-events: auto; }
+    #mobileDrawer { transition: transform 0.4s cubic-bezier(0.4,0,0.2,1), opacity 0.3s ease; }
+
+    /* Custom Scrollbar */
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+    /* Line Clamp */
+    .line-clamp-2 {
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+    .line-clamp-3 {
+      display: -webkit-box;
+      -webkit-line-clamp: 3;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    /* Modal Animation */
+    #newsModal, #masterKeyAuthModal, #adminNewsBuilderModal { transition: opacity 0.3s ease, visibility 0.3s ease; }
+
+    /* Category Pill Active State */
+    .category-btn.active {
+      background: linear-gradient(135deg, #047857 0%, #064e3b 100%);
+      color: #ffffff;
+      box-shadow: 0 4px 14px rgba(4, 120, 87, 0.35);
+      border-color: transparent;
+    }
+
+    /* Bookmark button animation */
+    .bookmark-btn.saved { color: #d4a017 !important; }
+    .bookmark-btn.saved i { font-weight: 900 !important; }
+
+    /* Shimmer sweep animation */
+    .btn-shimmer { position: relative; overflow: hidden; }
+    .btn-shimmer::after {
+      content: ''; position: absolute; top: 0; left: 0; width: 60%; height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+      transform: translateX(-150%) skewX(-20deg); transition: none;
+    }
+    .btn-shimmer:hover::after { animation: sweep 0.8s ease; }
+    @keyframes sweep { to { transform: translateX(280%) skewX(-20deg); } }
+
+    /* Admin Tab Active State */
+    .admin-tab-btn.active {
+      border-bottom: 3px solid #d4a017;
+      color: #064e3b;
+      font-weight: 800;
+    }
+  </style>
+
+  <!-- Firebase Data Layer Script -->
+  <script src="js/firebase-config.js"></script>
+</head>
+<body class="font-sans bg-gray-50 text-gray-800 antialiased overflow-x-hidden min-h-screen flex flex-col">
+
+  <!-- Top Scroll Progress Bar -->
+  <div id="scrollProgress" class="fixed top-0 left-0 h-[3px] z-[1002] bg-gradient-to-r from-emerald-600 via-gold-400 to-gold-300" style="width:0%;"></div>
+
+  <!-- Page Transition Overlay -->
+  <div id="pageTransition" class="fixed inset-0 z-[9999] bg-gradient-to-br from-emerald-950 to-emerald-900 opacity-0 pointer-events-none transition-opacity duration-300"></div>
+
+  <!-- ========================================================================
+       NAVBAR
+       ======================================================================== -->
+  <nav id="mainNav" class="fixed top-0 left-0 w-full z-[1000] bg-emerald-950 border-b border-white/10 transition-all duration-300">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-20">
+
+        <!-- Brand / Logo -->
+        <a href="index.html" class="flex items-center gap-3 group">
+          <div class="w-11 h-11 rounded-xl bg-gradient-to-br from-emerald-800 to-emerald-950 border-2 border-gold-400 flex items-center justify-center text-gold-300 text-lg shadow-md group-hover:scale-105 transition-transform">
+            <i class="fas fa-mosque"></i>
+          </div>
+          <div>
+            <div class="nav-brand-title text-[1.1rem] font-extrabold leading-tight text-white tracking-tight transition-colors">PONPES BAIRUHA</div>
+            <div class="nav-brand-sub text-[0.65rem] font-semibold tracking-[2px] uppercase text-gold-200 transition-colors">Balikpapan 1</div>
+          </div>
+        </a>
+
+        <!-- Desktop Nav Links -->
+        <div class="hidden lg:flex items-center gap-8">
+          <a href="index.html#beranda" class="nav-link-item text-sm font-semibold text-white/90 hover:text-gold-300 transition-colors">Beranda</a>
+          <a href="index.html#tentang" class="nav-link-item text-sm font-semibold text-white/90 hover:text-gold-300 transition-colors">Tentang</a>
+          <a href="index.html#program" class="nav-link-item text-sm font-semibold text-white/90 hover:text-gold-300 transition-colors">Program</a>
+          <a href="index.html#fasilitas" class="nav-link-item text-sm font-semibold text-white/90 hover:text-gold-300 transition-colors">Fasilitas</a>
+          <a href="index.html#galeri" class="nav-link-item text-sm font-semibold text-white/90 hover:text-gold-300 transition-colors">Galeri</a>
+          
+          <!-- Active Nav Link -->
+          <a href="berita.html" class="nav-link-item text-sm font-extrabold text-gold-400 flex items-center gap-1.5 py-1 px-3 bg-emerald-900/60 rounded-lg border border-gold-400/30">
+            <span class="w-2 h-2 rounded-full bg-gold-400 animate-ping"></span>
+            Berita
+          </a>
+          
+          <a href="index.html#kontak" class="nav-link-item text-sm font-semibold text-white/90 hover:text-gold-300 transition-colors">Kontak</a>
+        </div>
+
+        <!-- Right Quick Action (Desktop) -->
+        <div class="hidden lg:flex items-center gap-3">
+          <!-- Admin Builder Button (Shown when Admin active) -->
+          <button id="navAdminBtn" onclick="openAdminNewsBuilderModal()" class="admin-only hidden bg-gradient-to-r from-amber-500 to-amber-600 text-white text-xs font-bold px-3.5 py-2 rounded-xl shadow-md hover:from-amber-600 hover:to-amber-700 transition-all flex items-center gap-1.5">
+            <i class="fas fa-sliders-h"></i> Menu Builder
+          </button>
+
+          <!-- <a href="index.html#psb" class="btn-shimmer text-xs font-bold text-emerald-950 bg-gradient-to-r from-gold-300 to-gold-400 px-4 py-2.5 rounded-xl shadow-md hover:from-gold-400 hover:to-gold-500 transition-all flex items-center gap-2">
+            <i class="fas fa-user-plus"></i> PPDB 2026/2027
+          </a> -->
+        </div>
+
+        <!-- Hamburger Toggle (Mobile) -->
+        <button id="hamburgerBtn" class="lg:hidden w-10 h-10 rounded-xl bg-white/10 text-white flex items-center justify-center text-xl hover:bg-white/20 transition-colors" aria-label="Toggle Menu">
+          <i class="fas fa-bars"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Drawer Overlay Backdrop -->
+    <div id="drawerOverlay" class="lg:hidden"></div>
+
+    <!-- Off-Canvas Mobile Drawer -->
+    <div id="mobileDrawer" class="lg:hidden fixed top-0 right-0 w-[85%] max-w-[340px] h-screen bg-emerald-950 backdrop-blur-2xl z-[1050] flex flex-col justify-between p-6 translate-x-full opacity-0 pointer-events-none border-l border-gold-500/20">
+      <div>
+        <!-- Drawer Header -->
+        <div class="flex items-center justify-between border-b border-white/10 pb-5 mb-6">
+          <a href="index.html" class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-emerald-800 to-emerald-950 border border-gold-400 flex items-center justify-center text-gold-300 text-base shadow-md">
+              <i class="fas fa-mosque"></i>
+            </div>
+            <div>
+              <div class="text-base font-extrabold text-white leading-tight tracking-tight">PONPES BAIRUHA</div>
+              <div class="text-[0.6rem] font-semibold text-gold-300 tracking-widest uppercase">BALIKPAPAN 1</div>
+            </div>
+          </a>
+          <button id="closeMobileDrawerBtn" class="w-10 h-10 rounded-full bg-white/10 text-white hover:bg-gold-400 hover:text-emerald-950 flex items-center justify-center text-lg transition-colors" aria-label="Tutup Menu">
+            <i class="fas fa-times"></i>
+          </button>
+        </div>
+
+        <!-- Mobile Nav Links -->
+        <div class="flex flex-col gap-2">
+          <a href="index.html#beranda" class="mobile-nav-link flex items-center gap-3 px-4 py-3 rounded-xl text-white/90 hover:bg-white/10 hover:text-gold-300 font-semibold transition-all">
+            <i class="fas fa-home w-5 text-emerald-400"></i> Beranda
+          </a>
+          <a href="index.html#tentang" class="mobile-nav-link flex items-center gap-3 px-4 py-3 rounded-xl text-white/90 hover:bg-white/10 hover:text-gold-300 font-semibold transition-all">
+            <i class="fas fa-info-circle w-5 text-emerald-400"></i> Tentang Pondok
+          </a>
+          <a href="index.html#program" class="mobile-nav-link flex items-center gap-3 px-4 py-3 rounded-xl text-white/90 hover:bg-white/10 hover:text-gold-300 font-semibold transition-all">
+            <i class="fas fa-book-open w-5 text-emerald-400"></i> Program Pendidikan
+          </a>
+          <a href="index.html#fasilitas" class="mobile-nav-link flex items-center gap-3 px-4 py-3 rounded-xl text-white/90 hover:bg-white/10 hover:text-gold-300 font-semibold transition-all">
+            <i class="fas fa-building w-5 text-emerald-400"></i> Fasilitas Santri
+          </a>
+          <a href="index.html#galeri" class="mobile-nav-link flex items-center gap-3 px-4 py-3 rounded-xl text-white/90 hover:bg-white/10 hover:text-gold-300 font-semibold transition-all">
+            <i class="fas fa-images w-5 text-emerald-400"></i> Galeri Foto
+          </a>
+          <a href="berita.html" class="mobile-nav-link flex items-center gap-3 px-4 py-3 rounded-xl bg-gold-400/20 border border-gold-400/40 text-gold-300 font-bold transition-all">
+            <i class="fas fa-newspaper w-5 text-gold-400"></i> Berita & Artikel
+          </a>
+          <a href="index.html#kontak" class="mobile-nav-link flex items-center gap-3 px-4 py-3 rounded-xl text-white/90 hover:bg-white/10 hover:text-gold-300 font-semibold transition-all">
+            <i class="fas fa-envelope w-5 text-emerald-400"></i> Hubungi Kami
+          </a>
+        </div>
+      </div>
+
+      <!-- Drawer Bottom CTA -->
+      <div class="pt-6 border-t border-white/10 space-y-2">
+        <button onclick="openAdminNewsBuilderModal()" class="admin-only hidden w-full py-2.5 rounded-xl bg-amber-500 text-white font-bold text-xs flex items-center justify-center gap-2">
+          <i class="fas fa-sliders-h"></i> Menu Builder Admin
+        </button>
+        <!-- <a href="index.html#psb" class="w-full btn-shimmer text-center font-bold text-emerald-950 bg-gradient-to-r from-gold-300 to-gold-400 py-3 rounded-xl shadow-lg flex items-center justify-center gap-2 text-sm">
+          <i class="fas fa-paper-plane"></i> Pendaftaran PPDB Santri Baru
+        </a> -->
+      </div>
+    </div>
+  </nav>
+
+  <!-- ==========================================================================
+       BREAKING NEWS MARQUEE TICKER BAR
+       ========================================================================== -->
+  <div id="tickerBarSection" class="pt-20 bg-emerald-900 border-b border-emerald-800 text-white text-xs py-2.5 overflow-hidden relative z-20">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center gap-3">
+      <!-- Live Badge -->
+      <div class="flex items-center gap-1.5 bg-red-600 text-white font-extrabold px-2.5 py-1 rounded-md tracking-wider text-[0.68rem] uppercase shrink-0 shadow-sm animate-pulse-subtle">
+        <i class="fas fa-bullhorn"></i> INFO UTAMA
+      </div>
+
+      <!-- Scrolling Text Marquee -->
+      <div class="overflow-hidden relative w-full">
+        <div id="marqueeContainer" class="inline-flex whitespace-nowrap animate-marquee gap-8 text-emerald-100 font-medium">
+          <!-- Hydrated dynamically from dataset -->
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==========================================================================
+       HERO HEADER & FEATURED NEWS SPOTLIGHT
+       ========================================================================== -->
+  <section class="relative bg-gradient-to-b from-emerald-950 via-emerald-900 to-emerald-950 text-white py-12 lg:py-16 overflow-hidden">
+    <!-- Subtle Background Pattern & Glows -->
+    <div class="absolute inset-0 opacity-10 bg-[radial-gradient(#d4a017_1px,transparent_1px)] [background-size:24px_24px] pointer-events-none"></div>
+    <div class="absolute top-10 left-10 w-96 h-96 bg-emerald-600/20 rounded-full blur-3xl pointer-events-none"></div>
+    <div class="absolute bottom-0 right-10 w-96 h-96 bg-gold-500/10 rounded-full blur-3xl pointer-events-none"></div>
+
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+
+      <!-- Page Title & Breadcrumb -->
+      <div class="text-center max-w-3xl mx-auto mb-10">
+        <!-- Breadcrumb -->
+        <nav class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/10 backdrop-blur-md border border-white/15 text-xs text-emerald-200 mb-4">
+          <a href="index.html" class="hover:text-gold-300 transition-colors"><i class="fas fa-home mr-1"></i>Beranda</a>
+          <i class="fas fa-chevron-right text-[0.6rem] text-emerald-400/60"></i>
+          <span class="text-gold-300 font-semibold">Portal Berita & Kabar</span>
+        </nav>
+
+        <h1 id="pageHeaderTitle" class="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-white mb-4">
+          Kabar & Warta <span class="text-transparent bg-clip-text bg-gradient-to-r from-gold-300 via-gold-400 to-gold-200">Pesantren</span>
+        </h1>
+        <p id="pageHeaderSubtitle" class="text-base sm:text-lg text-emerald-100/90 font-light leading-relaxed">
+          Informasi terkini seputar kegiatan santri, prestasi akademik & non-akademik, pengumuman resmi Pondok Pesantren Bairuha.
+        </p>
+      </div>
+
+      <!-- FEATURED NEWS SPOTLIGHT CONTAINER -->
+      <div id="heroSpotlightContainer">
+        <!-- Hydrated dynamically from dataset -->
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ==========================================================================
+       MAIN BODY CONTENT: TOOLBAR, GRID & SIDEBAR
+       ========================================================================== -->
+  <main class="flex-grow py-10 bg-gray-50">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+      <!-- SEARCH, CATEGORIES & CONTROL TOOLBAR -->
+      <div class="bg-white rounded-2xl p-4 sm:p-6 shadow-sm border border-gray-200/80 mb-8 sticky top-20 z-30 transition-all duration-300">
+        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+
+          <!-- Left: Search Box -->
+          <div class="relative w-full lg:w-80 shrink-0">
+            <i class="fas fa-search absolute left-4 top-1/2 -translate-y-1/2 text-gray-400"></i>
+            <input type="text" id="searchInput" oninput="filterNews()" placeholder="Cari berita, judul, atau kata kunci..." class="w-full pl-11 pr-10 py-2.5 bg-gray-100/80 border border-gray-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-emerald-600 focus:bg-white transition-all">
+            <button id="clearSearchBtn" onclick="clearSearch()" class="hidden absolute right-3 top-1/2 -translate-y-1/2 text-gray-400 hover:text-gray-600 p-1">
+              <i class="fas fa-times"></i>
+            </button>
+          </div>
+
+          <!-- Middle: Category Filters Horizontal Scroll -->
+          <div class="flex items-center gap-2 overflow-x-auto no-scrollbar py-1 w-full lg:w-auto" id="categoryPillBar">
+            <button onclick="filterCategory('all', this)" class="category-btn active shrink-0 px-4 py-2 rounded-xl text-xs font-bold border border-gray-200 text-gray-600 hover:bg-gray-100 transition-all">
+              Semua Berita
+            </button>
+            <button onclick="filterCategory('Kegiatan Santri', this)" class="category-btn shrink-0 px-4 py-2 rounded-xl text-xs font-bold border border-gray-200 text-gray-600 hover:bg-gray-100 transition-all">
+              Kegiatan Santri
+            </button>
+            <button onclick="filterCategory('Prestasi', this)" class="category-btn shrink-0 px-4 py-2 rounded-xl text-xs font-bold border border-gray-200 text-gray-600 hover:bg-gray-100 transition-all">
+              Prestasi
+            </button>
+            <button onclick="filterCategory('Pengumuman', this)" class="category-btn shrink-0 px-4 py-2 rounded-xl text-xs font-bold border border-gray-200 text-gray-600 hover:bg-gray-100 transition-all">
+              Pengumuman
+            </button>
+            <!-- <button onclick="filterCategory('Kajian & Dakwah', this)" class="category-btn shrink-0 px-4 py-2 rounded-xl text-xs font-bold border border-gray-200 text-gray-600 hover:bg-gray-100 transition-all">
+              Kajian & Dakwah
+            </button> -->
+            <!-- <button onclick="filterCategory('Infrastruktur', this)" class="category-btn shrink-0 px-4 py-2 rounded-xl text-xs font-bold border border-gray-200 text-gray-600 hover:bg-gray-100 transition-all">
+              Fasilitas
+            </button>
+            <button onclick="filterCategory('Artikel Ustaz', this)" class="category-btn shrink-0 px-4 py-2 rounded-xl text-xs font-bold border border-gray-200 text-gray-600 hover:bg-gray-100 transition-all">
+              Artikel Ustaz
+            </button> -->
+          </div>
+
+          <!-- Right: Sort, View Switcher, & Admin Controls -->
+          <div class="flex items-center justify-between lg:justify-end gap-3 pt-3 lg:pt-0 border-t lg:border-t-0 border-gray-100">
+            
+            <!-- Admin Actions Button (Visible when admin mode is active) -->
+            <button onclick="openNewsFormModal()" class="admin-only hidden bg-gradient-to-r from-emerald-700 to-emerald-900 text-gold-300 font-extrabold text-xs px-3.5 py-2 rounded-xl shadow-md hover:from-emerald-800 hover:to-emerald-950 transition-all flex items-center gap-1.5 shrink-0">
+              <i class="fas fa-plus"></i> Post Berita Baru
+            </button>
+
+            <!-- Sort dropdown -->
+            <select id="sortSelect" onchange="sortNews()" class="bg-gray-100/80 border border-gray-200 text-xs font-semibold text-gray-700 py-2 px-3 rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-600 cursor-pointer">
+              <option value="newest">Urutkan: Terbaru</option>
+              <option value="popular">Urutkan: Terpopuler</option>
+              <option value="oldest">Urutkan: Terlama</option>
+            </select>
+
+            <!-- Grid / List Switcher -->
+            <div class="flex items-center bg-gray-100 p-1 rounded-xl border border-gray-200 shrink-0">
+              <button id="gridViewBtn" onclick="setViewMode('grid')" class="w-8 h-8 rounded-lg text-emerald-800 bg-white shadow-sm flex items-center justify-center text-xs transition-all" title="Tampilan Grid">
+                <i class="fas fa-th-large"></i>
+              </button>
+              <button id="listViewBtn" onclick="setViewMode('list')" class="w-8 h-8 rounded-lg text-gray-400 hover:text-gray-700 flex items-center justify-center text-xs transition-all" title="Tampilan Daftar">
+                <i class="fas fa-list"></i>
+              </button>
+            </div>
+
+          </div>
+
+        </div>
+      </div>
+
+      <!-- GRID CONTENT AND SIDEBAR WRAPPER -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+
+        <!-- LEFT COLUMN: ARTICLES CONTAINER (8 COLS) -->
+        <div class="lg:col-span-8">
+
+          <!-- ACTIVE FILTER STATUS INDICATOR -->
+          <div id="filterStatus" class="hidden mb-4 flex items-center justify-between bg-emerald-50 border border-emerald-200 px-4 py-2.5 rounded-xl text-xs text-emerald-800 font-medium">
+            <span>Menampilkan hasil untuk: <strong id="filterQueryText" class="font-extrabold text-emerald-950"></strong></span>
+            <button onclick="resetFilters()" class="text-emerald-700 hover:text-emerald-950 underline font-bold">Reset Filter</button>
+          </div>
+
+          <!-- NEWS CARDS CONTAINER -->
+          <div id="newsGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+            <!-- Hydrated dynamically by JavaScript -->
+          </div>
+
+          <!-- NO RESULTS / EMPTY STATE -->
+          <div id="noResults" class="hidden bg-white rounded-3xl p-10 sm:p-14 text-center border border-gray-200 shadow-sm">
+            <div class="w-20 h-20 rounded-full bg-emerald-50 text-emerald-700 flex items-center justify-center text-3xl mx-auto mb-4 border border-emerald-100">
+              <i class="fas fa-newspaper"></i>
+            </div>
+            <h3 class="text-xl font-bold text-emerald-950 mb-2" id="emptyStateTitle">Belum Ada Berita Dipublikasikan</h3>
+            <p class="text-gray-500 text-xs sm:text-sm max-w-md mx-auto mb-6 leading-relaxed" id="emptyStateSubtitle">
+              Sistem berita saat ini dalam keadaan bersih (kosong). Masuk ke Mode Admin dengan Token Master Key untuk memposting atau mengedit berita pertama!
+            </p>
+            <div class="flex flex-wrap items-center justify-center gap-3">
+              <button onclick="openMasterKeyAuthModal()" class="admin-hidden bg-emerald-900 hover:bg-emerald-950 text-gold-300 font-bold text-xs px-6 py-3 rounded-xl transition-all shadow-md flex items-center gap-2">
+                <i class="fas fa-key"></i> Login Admin Master Key
+              </button>
+              <button onclick="openNewsFormModal()" class="admin-only hidden bg-gradient-to-r from-gold-400 to-gold-600 text-emerald-950 font-extrabold text-xs px-6 py-3 rounded-xl transition-all shadow-md flex items-center gap-2 btn-shimmer">
+                <i class="fas fa-plus"></i> Post Berita Sekarang
+              </button>
+            </div>
+          </div>
+
+          <!-- PAGINATION -->
+          <div id="paginationContainer" class="mt-10 flex items-center justify-center gap-2">
+            <button onclick="changePage(currentPage - 1)" id="prevPageBtn" class="px-4 py-2.5 rounded-xl bg-white border border-gray-200 text-xs font-bold text-gray-600 hover:bg-emerald-800 hover:text-white disabled:opacity-40 disabled:hover:bg-white disabled:hover:text-gray-600 transition-all shadow-sm">
+              <i class="fas fa-chevron-left mr-1"></i> Sblmnya
+            </button>
+            <div id="pageNumbers" class="flex items-center gap-1.5"></div>
+            <button onclick="changePage(currentPage + 1)" id="nextPageBtn" class="px-4 py-2.5 rounded-xl bg-white border border-gray-200 text-xs font-bold text-gray-600 hover:bg-emerald-800 hover:text-white disabled:opacity-40 disabled:hover:bg-white disabled:hover:text-gray-600 transition-all shadow-sm">
+              Slanjutnya <i class="fas fa-chevron-right ml-1"></i>
+            </button>
+          </div>
+
+        </div>
+
+        <!-- RIGHT COLUMN: SIDEBAR WIDGETS (4 COLS) -->
+        <aside class="lg:col-span-4 space-y-6">
+
+          <!-- WIDGET 1: BERITA TERPOPULER -->
+          <div class="bg-white rounded-3xl p-6 shadow-sm border border-gray-200">
+            <div class="flex items-center justify-between mb-5 border-b border-gray-100 pb-4">
+              <h3 class="text-base font-extrabold text-emerald-950 flex items-center gap-2">
+                <i class="fas fa-fire text-amber-500"></i> Berita Terpopuler
+              </h3>
+              <span class="text-[0.65rem] font-bold text-emerald-700 bg-emerald-50 px-2.5 py-1 rounded-md uppercase tracking-wider">Populer</span>
+            </div>
+
+            <div class="space-y-4" id="popularNewsWidget">
+              <!-- Rendered via JS -->
+            </div>
+          </div>
+
+          <!-- WIDGET 2: AGENDA & KEGIATAN MENDATANG -->
+          <div class="bg-gradient-to-br from-emerald-950 to-emerald-900 text-white rounded-3xl p-6 shadow-xl border border-gold-500/20 relative overflow-hidden">
+            <div class="flex items-center justify-between mb-5 border-b border-white/10 pb-4">
+              <h3 class="text-base font-extrabold text-white flex items-center gap-2">
+                <i class="fas fa-calendar-check text-gold-400"></i> Agenda & Kegiatan
+              </h3>
+              <div class="flex items-center gap-1">
+                <button onclick="openAdminNewsBuilderModal('tab-agenda')" class="admin-only hidden text-xs text-gold-300 hover:text-white font-bold px-2 py-0.5 rounded bg-white/10">
+                  <i class="fas fa-edit"></i> Edit
+                </button>
+                <span class="text-[0.65rem] font-bold text-gold-300 bg-gold-500/20 px-2.5 py-1 rounded-md">Pondok</span>
+              </div>
+            </div>
+
+            <div class="space-y-3.5" id="agendaWidgetContainer">
+              <!-- Rendered via JS -->
+            </div>
+          </div>
+
+          <!-- WIDGET 3: SUBSCRIPTION NEWSLETTER -->
+          <!-- <div class="bg-gradient-to-br from-emerald-50 to-white rounded-3xl p-6 border border-emerald-100 shadow-sm text-center">
+            <div class="w-12 h-12 rounded-2xl bg-emerald-800 text-gold-300 flex items-center justify-center text-xl mx-auto mb-3 shadow-md">
+              <i class="fas fa-paper-plane"></i>
+            </div>
+            <h3 class="text-base font-extrabold text-emerald-950 mb-1">Langganan Kabar Santri</h3>
+            <p class="text-xs text-gray-600 mb-4">Dapatkan buletin mingguan & informasi kegiatan santri langsung ke email Anda.</p>
+
+            <form id="newsletterForm" onsubmit="subscribeNewsletter(event)" class="space-y-2.5">
+              <input type="email" required placeholder="Masukkan alamat email Anda..." class="w-full px-4 py-2.5 rounded-xl border border-gray-300 text-xs focus:outline-none focus:ring-2 focus:ring-emerald-700 bg-white">
+              <button type="submit" class="w-full btn-shimmer bg-emerald-800 hover:bg-emerald-900 text-white font-bold text-xs py-2.5 rounded-xl shadow-md transition-all flex items-center justify-center gap-2">
+                <i class="fas fa-bell"></i> Berlangganan Gratis
+              </button>
+            </form>
+          </div> -->
+
+          <!-- WIDGET 4: POPULAR TAGS -->
+          <!-- <div class="bg-white rounded-3xl p-6 shadow-sm border border-gray-200">
+            <h3 class="text-base font-extrabold text-emerald-950 mb-4 flex items-center gap-2">
+              <i class="fas fa-hashtag text-emerald-600"></i> Topik Populer
+            </h3>
+            <div class="flex flex-wrap gap-2">
+              <button onclick="searchByTag('#KhotmilQuran')" class="px-3 py-1.5 bg-gray-100 hover:bg-emerald-100 hover:text-emerald-800 text-gray-700 rounded-lg text-xs font-semibold transition-colors">
+                #KhotmilQuran
+              </button>
+              <button onclick="searchByTag('#OlimpiadeSains')" class="px-3 py-1.5 bg-gray-100 hover:bg-emerald-100 hover:text-emerald-800 text-gray-700 rounded-lg text-xs font-semibold transition-colors">
+                #OlimpiadeSains
+              </button>
+              <button onclick="searchByTag('#PPDB2026')" class="px-3 py-1.5 bg-gray-100 hover:bg-emerald-100 hover:text-emerald-800 text-gray-700 rounded-lg text-xs font-semibold transition-colors">
+                #PPDB2026
+              </button>
+              <button onclick="searchByTag('#Beasiswa')" class="px-3 py-1.5 bg-gray-100 hover:bg-emerald-100 hover:text-emerald-800 text-gray-700 rounded-lg text-xs font-semibold transition-colors">
+                #BeasiswaSantri
+              </button>
+              <button onclick="searchByTag('#DigitalLibrary')" class="px-3 py-1.5 bg-gray-100 hover:bg-emerald-100 hover:text-emerald-800 text-gray-700 rounded-lg text-xs font-semibold transition-colors">
+                #BairuhaDigital
+              </button>
+            </div>
+          </div> -->
+
+        </aside>
+
+      </div>
+
+    </div>
+  </main>
+
+  <!-- ==========================================================================
+       FULL ARTICLE MODAL READER
+       ========================================================================== -->
+  <div id="newsModal" class="fixed inset-0 z-[2000] bg-black/75 backdrop-blur-md opacity-0 pointer-events-none transition-all duration-300 flex items-center justify-center p-4 sm:p-6 overflow-y-auto">
+    <div id="newsModalContent" class="bg-white w-full max-w-4xl rounded-3xl shadow-2xl overflow-hidden transform scale-95 opacity-0 transition-all duration-300 max-h-[90vh] flex flex-col my-auto border border-gray-100">
+      
+      <!-- Modal Header Bar -->
+      <div class="bg-emerald-950 text-white p-4 sm:p-6 flex items-center justify-between shrink-0 border-b border-gold-500/30">
+        <div class="flex items-center gap-3">
+          <span id="modalCategoryBadge" class="bg-gold-400 text-emerald-950 font-extrabold text-[0.7rem] px-3 py-1 rounded-full uppercase tracking-wider">
+            Berita
+          </span>
+          <span class="text-xs text-emerald-200 hidden sm:inline"><i class="far fa-clock mr-1"></i> <span id="modalReadTime">3 min baca</span></span>
+        </div>
+
+        <div class="flex items-center gap-2">
+          <!-- Text to Speech Button -->
+          <button id="ttsBtn" onclick="toggleSpeech()" class="px-3 py-1.5 rounded-xl bg-white/10 hover:bg-gold-400 hover:text-emerald-950 text-white text-xs font-bold transition-all flex items-center gap-1.5">
+            <i class="fas fa-volume-high" id="ttsIcon"></i> <span id="ttsText">Dengarkan</span>
+          </button>
+          
+          <!-- Font Adjuster -->
+          <div class="hidden sm:flex items-center bg-white/10 rounded-xl px-1">
+            <button onclick="adjustFontSize(-1)" class="w-8 h-8 text-xs font-bold text-white hover:text-gold-300">A-</button>
+            <button onclick="adjustFontSize(1)" class="w-8 h-8 text-xs font-bold text-white hover:text-gold-300">A+</button>
+          </div>
+
+          <!-- Close Modal Button -->
+          <button onclick="closeNewsModal()" class="w-9 h-9 rounded-full bg-white/10 text-white hover:bg-red-500 hover:text-white flex items-center justify-center transition-colors">
+            <i class="fas fa-times"></i>
+          </button>
+        </div>
+      </div>
+
+      <!-- Modal Body (Scrollable Article) -->
+      <div id="modalArticleContainer" class="p-6 sm:p-8 lg:p-10 overflow-y-auto space-y-6 text-gray-700 leading-relaxed text-base">
+        <!-- Hydrated dynamically -->
+      </div>
+
+      <!-- Modal Footer Action Bar -->
+      <div class="bg-gray-50 px-6 py-4 border-t border-gray-200 flex flex-wrap items-center justify-between gap-4 shrink-0">
+        <div class="flex items-center gap-2">
+          <span class="text-xs font-bold text-gray-500 mr-2">Bagikan:</span>
+          <button onclick="shareArticle('wa')" class="w-9 h-9 rounded-full bg-emerald-600 text-white hover:opacity-90 flex items-center justify-center text-sm shadow-sm transition-all" title="WhatsApp">
+            <i class="fab fa-whatsapp"></i>
+          </button>
+          <button onclick="shareArticle('fb')" class="w-9 h-9 rounded-full bg-blue-600 text-white hover:opacity-90 flex items-center justify-center text-sm shadow-sm transition-all" title="Facebook">
+            <i class="fab fa-facebook-f"></i>
+          </button>
+          <button onclick="shareArticle('tw')" class="w-9 h-9 rounded-full bg-sky-500 text-white hover:opacity-90 flex items-center justify-center text-sm shadow-sm transition-all" title="Twitter/X">
+            <i class="fab fa-twitter"></i>
+          </button>
+          <button onclick="shareArticle('copy')" class="w-9 h-9 rounded-full bg-gray-700 text-white hover:opacity-90 flex items-center justify-center text-sm shadow-sm transition-all" title="Salin Link">
+            <i class="fas fa-link"></i>
+          </button>
+        </div>
+
+        <button onclick="closeNewsModal()" class="px-5 py-2 rounded-xl bg-gray-200 text-gray-700 hover:bg-gray-300 font-bold text-xs transition-colors">
+          Tutup Berita
+        </button>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ==========================================================================
+       MASTER KEY AUTH MODAL (TOKEN AUTHENTICATION)
+       ========================================================================== -->
+  <div id="masterKeyAuthModal" class="fixed inset-0 bg-emerald-950/85 backdrop-blur-md z-[3500] flex items-center justify-center p-4 opacity-0 pointer-events-none transition-all duration-300">
+    <div class="bg-white rounded-3xl w-full max-w-md overflow-hidden shadow-2xl transform transition-transform duration-300 p-6 relative border border-gold-400/30">
+      <button id="closeMasterKeyAuthBtn" onclick="closeMasterKeyAuthModal()" class="absolute top-4 right-4 w-8 h-8 rounded-full bg-gray-100 text-gray-500 hover:bg-gray-200 flex items-center justify-center text-sm font-bold transition-colors">&times;</button>
+      
+      <div class="text-center mb-6">
+        <div class="w-16 h-16 rounded-2xl bg-emerald-900 text-gold-400 flex items-center justify-center text-2xl mx-auto mb-3 shadow-lg border border-gold-400/40">
+          <i class="fas fa-user-shield"></i>
+        </div>
+        <h3 class="text-xl font-extrabold text-emerald-950">Autentikasi Master Key Admin</h3>
+        <p class="text-xs text-gray-500 mt-1">Masukkan Token / Master Key untuk mengedit, menambah, atau memposting berita pesantren.</p>
+      </div>
+
+      <form id="masterKeyAuthForm" onsubmit="handleMasterKeySubmit(event)" class="space-y-4">
+        <div>
+          <label class="block text-xs font-bold text-emerald-900 mb-1.5 uppercase tracking-wider">Token / Master Key *</label>
+          <div class="relative">
+            <input type="password" id="masterKeyInput" required placeholder="Masukkan Key Master (default: BAIRUHA2026)..." class="w-full px-4 py-3 rounded-xl border border-gray-300 bg-gray-50 focus:border-emerald-600 focus:bg-white focus:ring-2 focus:ring-emerald-500/20 text-sm font-semibold transition-all outline-none pl-10">
+            <i class="fas fa-key absolute left-3.5 top-3.5 text-gray-400 text-sm"></i>
+          </div>
+          <p id="masterKeyErrorMsg" class="hidden text-xs text-red-600 font-bold mt-1.5 flex items-center gap-1">
+            <i class="fas fa-exclamation-circle"></i> <span>Master Key tidak valid!</span>
+          </p>
+        </div>
+
+        <button type="submit" class="w-full py-3.5 rounded-xl bg-gradient-to-r from-gold-400 to-gold-600 text-emerald-950 font-extrabold text-sm shadow-lg hover:shadow-xl transition-all btn-shimmer">
+          <i class="fas fa-lock-open mr-1.5"></i> Verifikasi Master Key
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- ==========================================================================
+       ADMIN NEWS & PAGE BUILDER MODAL (FULL MENU BUILDER)
+       ========================================================================== -->
+  <div id="adminNewsBuilderModal" class="fixed inset-0 bg-emerald-950/85 backdrop-blur-md z-[3400] flex items-center justify-center p-4 opacity-0 pointer-events-none transition-all duration-300">
+    <div class="bg-white rounded-3xl w-full max-w-4xl max-h-[92vh] flex flex-col overflow-hidden shadow-2xl border border-gold-400/40">
+      
+      <!-- Builder Modal Header -->
+      <div class="bg-emerald-950 text-white p-5 sm:p-6 flex items-center justify-between shrink-0 border-b border-gold-500/30">
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-xl bg-gold-400 text-emerald-950 flex items-center justify-center text-lg font-black shadow-md">
+            <i class="fas fa-sliders-h"></i>
+          </div>
+          <div>
+            <h3 class="text-lg font-extrabold text-white leading-tight">Menu & Page Builder Berita</h3>
+            <p class="text-xs text-gold-300">Kelola postingan berita, running ticker, agenda, dan tampilan halaman.</p>
+          </div>
+        </div>
+        <button onclick="closeAdminNewsBuilderModal()" class="w-9 h-9 rounded-full bg-white/10 text-white hover:bg-red-500 flex items-center justify-center transition-colors">
+          <i class="fas fa-times"></i>
+        </button>
+      </div>
+
+      <!-- Builder Navigation Tabs -->
+      <div class="bg-emerald-900/10 border-b border-gray-200 px-6 flex items-center gap-2 overflow-x-auto shrink-0">
+        <button onclick="switchAdminTab('tab-posts')" id="btn-tab-posts" class="admin-tab-btn active px-4 py-3 text-xs font-bold text-gray-700 hover:text-emerald-900 transition-colors flex items-center gap-2 shrink-0">
+          <i class="fas fa-newspaper"></i> Kelola Berita
+        </button>
+        <button onclick="switchAdminTab('tab-ticker')" id="btn-tab-ticker" class="admin-tab-btn px-4 py-3 text-xs font-bold text-gray-700 hover:text-emerald-900 transition-colors flex items-center gap-2 shrink-0">
+          <i class="fas fa-bullhorn"></i> Running Ticker
+        </button>
+        <button onclick="switchAdminTab('tab-agenda')" id="btn-tab-agenda" class="admin-tab-btn px-4 py-3 text-xs font-bold text-gray-700 hover:text-emerald-900 transition-colors flex items-center gap-2 shrink-0">
+          <i class="fas fa-calendar-alt"></i> Agenda Pondok
+        </button>
+        <button onclick="switchAdminTab('tab-layout')" id="btn-tab-layout" class="admin-tab-btn px-4 py-3 text-xs font-bold text-gray-700 hover:text-emerald-900 transition-colors flex items-center gap-2 shrink-0">
+          <i class="fas fa-paint-brush"></i> Menu & Header Page
+        </button>
+        <button onclick="switchAdminTab('tab-token')" id="btn-tab-token" class="admin-tab-btn px-4 py-3 text-xs font-bold text-gray-700 hover:text-emerald-900 transition-colors flex items-center gap-2 shrink-0">
+          <i class="fas fa-key"></i> Ubah Master Key
+        </button>
+      </div>
+
+      <!-- Builder Tab Body Content -->
+      <div class="p-6 overflow-y-auto flex-grow space-y-6">
+
+        <!-- TAB 1: KELOLA BERITA (POSTING, EDIT, HAPUS) -->
+        <div id="tab-posts" class="admin-tab-content space-y-6">
+          <div class="flex items-center justify-between border-b border-gray-200 pb-3">
+            <h4 class="text-sm font-extrabold text-emerald-950 uppercase tracking-wider">Form Post / Edit Berita</h4>
+            <button onclick="resetNewsForm()" class="text-xs font-bold text-emerald-700 hover:underline">
+              <i class="fas fa-plus mr-1"></i> Form Baru
+            </button>
+          </div>
+
+          <form id="newsForm" onsubmit="saveNewsPost(event)" class="space-y-4">
+            <input type="hidden" id="newsIdInput">
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <div>
+                <label class="block text-xs font-bold text-gray-700 mb-1">Judul Berita *</label>
+                <input type="text" id="newsTitleInput" required placeholder="Masukkan judul berita..." class="w-full px-3.5 py-2.5 rounded-xl border border-gray-300 text-xs focus:ring-2 focus:ring-emerald-600 focus:outline-none">
+              </div>
+
+              <div>
+                <label class="block text-xs font-bold text-gray-700 mb-1">Kategori Berita *</label>
+                <select id="newsCategoryInput" required class="w-full px-3.5 py-2.5 rounded-xl border border-gray-300 text-xs focus:ring-2 focus:ring-emerald-600 focus:outline-none">
+                  <option value="Kegiatan Santri">Kegiatan Santri</option>
+                  <option value="Prestasi">Prestasi Santri</option>
+                  <option value="Pengumuman">Pengumuman Resmi</option>
+                  <option value="Kajian & Dakwah">Kajian & Dakwah</option>
+                  <option value="Infrastruktur">Infrastruktur & Fasilitas</option>
+                  <option value="Artikel Ustaz">Artikel Ustaz</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+              <div>
+                <label class="block text-xs font-bold text-gray-700 mb-1">Nama Penulis *</label>
+                <input type="text" id="newsAuthorInput" required placeholder="Nama / Humas Ponpes..." class="w-full px-3.5 py-2.5 rounded-xl border border-gray-300 text-xs focus:ring-2 focus:ring-emerald-600 focus:outline-none">
+              </div>
+              <div>
+                <label class="block text-xs font-bold text-gray-700 mb-1">Inisial Avatar *</label>
+                <input type="text" id="newsAvatarInput" required placeholder="Contoh: HM, AB, TM" class="w-full px-3.5 py-2.5 rounded-xl border border-gray-300 text-xs focus:ring-2 focus:ring-emerald-600 focus:outline-none">
+              </div>
+              <div>
+                <label class="block text-xs font-bold text-gray-700 mb-1">Tanggal *</label>
+                <input type="text" id="newsDateInput" required placeholder="Contoh: 25 Juli 2026" class="w-full px-3.5 py-2.5 rounded-xl border border-gray-300 text-xs focus:ring-2 focus:ring-emerald-600 focus:outline-none">
+              </div>
+            </div>
+
+            <div>
+              <label class="block text-xs font-bold text-gray-700 mb-1">Ringkasan Singkat (Excerpt) *</label>
+              <textarea id="newsExcerptInput" required rows="2" placeholder="Ringkasan singkat 2-3 kalimat..." class="w-full px-3.5 py-2.5 rounded-xl border border-gray-300 text-xs focus:ring-2 focus:ring-emerald-600 focus:outline-none"></textarea>
+            </div>
+
+            <div>
+              <label class="block text-xs font-bold text-gray-700 mb-1">Isi Berita Lengkap (HTML / Teks) *</label>
+              <textarea id="newsContentInput" required rows="5" placeholder="Tuliskan isi berita lengkap..." class="w-full px-3.5 py-2.5 rounded-xl border border-gray-300 text-xs focus:ring-2 focus:ring-emerald-600 focus:outline-none font-mono"></textarea>
+            </div>
+
+            <!-- Upload File Foto atau Link URL -->
+            <div class="bg-gray-50 p-4 rounded-2xl border border-gray-200 space-y-3">
+              <label class="block text-xs font-bold text-emerald-950">Foto Sampul Berita</label>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <div>
+                  <span class="text-[0.7rem] text-gray-500 block mb-1">Upload File (Kompres Otomatis):</span>
+                  <input type="file" id="newsFileInput" accept="image/*" class="text-xs w-full text-gray-500 file:mr-3 file:py-1.5 file:px-3 file:rounded-xl file:border-0 file:text-xs file:font-bold file:bg-emerald-800 file:text-white hover:file:bg-emerald-900 cursor-pointer">
+                </div>
+                <div>
+                  <span class="text-[0.7rem] text-gray-500 block mb-1">Atau Gunakan URL Gambar:</span>
+                  <input type="text" id="newsUrlInput" placeholder="https://..." class="w-full px-3 py-1.5 rounded-xl border border-gray-300 text-xs">
+                </div>
+              </div>
+              <img id="newsImagePreview" src="" class="hidden h-32 w-auto rounded-xl object-cover border border-gray-300 shadow-sm mt-2">
+            </div>
+
+            <div class="flex items-center gap-3">
+              <input type="checkbox" id="newsIsHeadline" class="w-4 h-4 text-emerald-600 rounded">
+              <label for="newsIsHeadline" class="text-xs font-bold text-emerald-950 cursor-pointer">
+                Tandai sebagai Headline Utama (Tampil di Hero Spotlight Atas)
+              </label>
+            </div>
+
+            <button type="submit" class="w-full btn-shimmer bg-emerald-900 hover:bg-emerald-950 text-gold-300 font-extrabold text-xs py-3 rounded-xl shadow-md transition-all flex items-center justify-center gap-2">
+              <i class="fas fa-save"></i> Simpan & Publikasikan Berita
+            </button>
+          </form>
+
+          <!-- List of Posted Articles -->
+          <div class="pt-6 border-t border-gray-200">
+            <h4 class="text-xs font-extrabold text-gray-500 uppercase tracking-wider mb-3">Daftar Berita Dipublikasikan</h4>
+            <div id="adminPostList" class="space-y-3">
+              <!-- Rendered via JS -->
+            </div>
+          </div>
+        </div>
+
+        <!-- TAB 2: KELOLA RUNNING TICKER -->
+        <div id="tab-ticker" class="admin-tab-content hidden space-y-6">
+          <h4 class="text-sm font-extrabold text-emerald-950 border-b pb-2">Pengaturan Running Text Marquee (Info Utama)</h4>
+          <p class="text-xs text-gray-500">Kelola pengumuman singkat yang berjalan di bagian paling atas halaman.</p>
+
+          <form id="tickerForm" onsubmit="addTickerItem(event)" class="flex gap-2">
+            <input type="text" id="tickerTextInput" required placeholder="Masukkan pesan running text..." class="flex-grow px-3.5 py-2.5 rounded-xl border border-gray-300 text-xs focus:ring-2 focus:ring-emerald-600">
+            <button type="submit" class="bg-emerald-800 hover:bg-emerald-900 text-white font-bold text-xs px-4 py-2.5 rounded-xl shadow">
+              <i class="fas fa-plus"></i> Tambah
+            </button>
+          </form>
+
+          <div id="adminTickerList" class="space-y-2">
+            <!-- Rendered via JS -->
+          </div>
+        </div>
+
+        <!-- TAB 3: KELOLA AGENDA PONDOK -->
+        <div id="tab-agenda" class="admin-tab-content hidden space-y-6">
+          <h4 class="text-sm font-extrabold text-emerald-950 border-b pb-2">Kelola Agenda & Event Pesantren</h4>
+
+          <form id="agendaForm" onsubmit="saveAgendaItem(event)" class="space-y-3 bg-gray-50 p-4 rounded-2xl border border-gray-200">
+            <div class="grid grid-cols-2 gap-3">
+              <input type="text" id="agendaDayInput" required placeholder="Tanggal (cth: 18)" class="px-3 py-2 rounded-xl border text-xs">
+              <input type="text" id="agendaMonthInput" required placeholder="Bulan (cth: AGS)" class="px-3 py-2 rounded-xl border text-xs">
+            </div>
+            <input type="text" id="agendaTitleInput" required placeholder="Judul Agenda..." class="w-full px-3 py-2 rounded-xl border text-xs">
+            <input type="text" id="agendaTimeInput" required placeholder="Waktu & Lokasi (cth: 08.00 WITA • Masjid)" class="w-full px-3 py-2 rounded-xl border text-xs">
+            
+            <button type="submit" class="w-full bg-emerald-800 hover:bg-emerald-900 text-white font-bold text-xs py-2.5 rounded-xl shadow">
+              <i class="fas fa-plus"></i> Simpan Agenda
+            </button>
+          </form>
+
+          <div id="adminAgendaList" class="space-y-2">
+            <!-- Rendered via JS -->
+          </div>
+        </div>
+
+        <!-- TAB 4: MENU & HEADER BUILDER -->
+        <div id="tab-layout" class="admin-tab-content hidden space-y-6">
+          <h4 class="text-sm font-extrabold text-emerald-950 border-b pb-2">Pengaturan Judul & Komponen Halaman</h4>
+
+          <form id="layoutForm" onsubmit="saveLayoutConfig(event)" class="space-y-4">
+            <div>
+              <label class="block text-xs font-bold text-gray-700 mb-1">Judul Utama Header Portal Berita</label>
+              <input type="text" id="cfgTitleInput" value="Kabar & Warta Pesantren" class="w-full px-3.5 py-2.5 rounded-xl border text-xs">
+            </div>
+
+            <div>
+              <label class="block text-xs font-bold text-gray-700 mb-1">Subtitle Deskripsi Portal</label>
+              <textarea id="cfgSubtitleInput" rows="3" class="w-full px-3.5 py-2.5 rounded-xl border text-xs">Informasi terkini seputar kegiatan santri, prestasi akademik & non-akademik, pengumuman resmi Pondok Pesantren Bairuha.</textarea>
+            </div>
+
+            <button type="submit" class="w-full bg-emerald-900 text-gold-300 font-bold text-xs py-3 rounded-xl shadow">
+              <i class="fas fa-save"></i> Simpan Pengaturan Halaman
+            </button>
+          </form>
+        </div>
+
+        <!-- TAB 5: UBAH MASTER KEY TOKEN -->
+        <div id="tab-token" class="admin-tab-content hidden space-y-6">
+          <h4 class="text-sm font-extrabold text-emerald-950 border-b pb-2">Pengaturan Token / Master Key Admin</h4>
+          <p class="text-xs text-gray-500">Ubah Master Key sandi admin untuk keamanan website.</p>
+
+          <form id="changeTokenForm" onsubmit="handleChangeMasterKey(event)" class="space-y-4 max-w-md">
+            <div>
+              <label class="block text-xs font-bold text-gray-700 mb-1">Token Master Key Baru *</label>
+              <input type="password" id="newTokenInput" required placeholder="Masukkan Token Baru..." class="w-full px-3.5 py-2.5 rounded-xl border border-gray-300 text-xs">
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-gray-700 mb-1">Konfirmasi Token Baru *</label>
+              <input type="password" id="confirmTokenInput" required placeholder="Ulangi Token Baru..." class="w-full px-3.5 py-2.5 rounded-xl border border-gray-300 text-xs">
+            </div>
+
+            <button type="submit" class="w-full bg-amber-600 hover:bg-amber-700 text-white font-bold text-xs py-3 rounded-xl shadow">
+              <i class="fas fa-key"></i> Perbarui Master Key
+            </button>
+          </form>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- FLOATING ADMIN STATUS BADGE -->
+  <div id="adminFloatingBadge" class="hidden fixed bottom-6 left-6 z-[3000] bg-emerald-950/95 backdrop-blur-md border border-gold-400/60 rounded-2xl px-4 py-3 text-white text-xs font-bold shadow-2xl flex items-center gap-3">
+    <div class="w-8 h-8 rounded-full bg-gold-400 text-emerald-950 flex items-center justify-center text-sm font-black shadow-md">🔑</div>
+    <div>
+      <div class="text-gold-300 font-extrabold">MODE ADMIN AKTIF</div>
+      <div class="text-[0.65rem] text-white/70">Master Key Terverifikasi</div>
+    </div>
+    <button onclick="logoutAdmin()" class="ml-2 px-2.5 py-1 rounded-lg bg-red-600/80 hover:bg-red-600 text-white text-[10px] font-extrabold uppercase transition-colors" title="Keluar Mode Admin">
+      Keluar
+    </button>
+  </div>
+
+  <!-- FOOTER -->
+  <footer class="bg-emerald-950 text-white border-t border-emerald-900 pt-16 pb-12 relative overflow-hidden">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10 pb-12 border-b border-emerald-800/80">
+
+        <!-- Col 1: Brand Info -->
+        <div class="space-y-4">
+          <a href="index.html" class="flex items-center gap-3">
+            <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-emerald-800 to-emerald-950 border-2 border-gold-400 flex items-center justify-center text-gold-300 text-xl shadow-lg">
+              <i class="fas fa-mosque"></i>
+            </div>
+            <div>
+              <div class="text-lg font-extrabold text-white leading-tight">PONPES BAIRUHA</div>
+              <div class="text-xs font-semibold text-gold-300 tracking-widest uppercase">BALIKPAPAN 1</div>
+            </div>
+          </a>
+          <!-- <p class="text-xs text-emerald-200/80 leading-relaxed font-light">
+            Lembaga Pendidikan Islam Modern Terpadu mencetak santri Hafidz Al-Qur'an, berakhlakul karimah, dan unggul dalam IPTEK.
+          </p> -->
+        </div>
+
+        <!-- Col 2: Navigasi Cepat -->
+        <div>
+          <h4 class="text-sm font-bold text-white uppercase tracking-wider mb-4 border-b border-gold-500/30 pb-2 inline-block">Navigasi Utama</h4>
+          <ul class="space-y-2.5 text-xs text-emerald-200/80">
+            <li><a href="index.html#beranda" class="hover:text-gold-300 transition-colors flex items-center gap-2"><i class="fas fa-chevron-right text-[0.6rem] text-gold-400"></i> Beranda Utama</a></li>
+            <li><a href="index.html#tentang" class="hover:text-gold-300 transition-colors flex items-center gap-2"><i class="fas fa-chevron-right text-[0.6rem] text-gold-400"></i> Profil & Sejarah</a></li>
+            <li><a href="berita.html" class="hover:text-gold-300 transition-colors flex items-center gap-2 font-bold text-gold-300"><i class="fas fa-chevron-right text-[0.6rem] text-gold-400"></i> Portal Berita Santri</a></li>
+            <!-- <li><a href="index.html#psb" class="hover:text-gold-300 transition-colors flex items-center gap-2"><i class="fas fa-chevron-right text-[0.6rem] text-gold-400"></i> Pendaftaran PPDB Online</a></li> -->
+          </ul>
+        </div>
+
+        <!-- Col 3: Kategori Berita -->
+        <div>
+          <h4 class="text-sm font-bold text-white uppercase tracking-wider mb-4 border-b border-gold-500/30 pb-2 inline-block">Kategori Berita</h4>
+          <ul class="space-y-2.5 text-xs text-emerald-200/80">
+            <li><a href="#" onclick="filterCategory('Kegiatan Santri')" class="hover:text-gold-300 transition-colors flex items-center gap-2"><i class="fas fa-circle text-[0.4rem] text-emerald-400"></i> Kegiatan Santri</a></li>
+            <li><a href="#" onclick="filterCategory('Prestasi')" class="hover:text-gold-300 transition-colors flex items-center gap-2"><i class="fas fa-circle text-[0.4rem] text-gold-400"></i> Prestasi Santri</a></li>
+            <li><a href="#" onclick="filterCategory('Pengumuman')" class="hover:text-gold-300 transition-colors flex items-center gap-2"><i class="fas fa-circle text-[0.4rem] text-amber-400"></i> Pengumuman Resmi</a></li>
+          </ul>
+        </div>
+
+        <!-- Col 4: Secret Login & Kontak -->
+        <div>
+          <h4 class="text-sm font-bold text-white uppercase tracking-wider mb-4 border-b border-gold-500/30 pb-2 inline-block">Alamat & Pengaturan</h4>
+          <ul class="space-y-3 text-xs text-emerald-200/80">
+            <li class="flex items-start gap-3">
+              <i class="fas fa-map-marker-alt text-gold-400 mt-1 shrink-0"></i>
+              <span>Jl. Guntur Damai No.128, RT.38, Gunungsari Ulu, Kec. Balikpapan Tengah, Kota Balikpapan, Kalimantan Timur 76122</span>
+            </li>
+            <li class="pt-2">
+              <button onclick="openMasterKeyAuthModal()" class="text-gold-300 hover:underline text-xs flex items-center gap-1.5 font-bold">
+                <i class="fas fa-lock"></i> Login Admin Master Key
+              </button>
+            </li>
+          </ul>
+        </div>
+
+      </div>
+
+      <!-- Bottom Copyright & Secret Triple Click -->
+      <div id="secretClickArea" class="pt-8 flex flex-col sm:flex-row items-center justify-between text-xs text-emerald-300/70 gap-4 cursor-pointer">
+        <p>© 2026 Pondok Pesantren Bairuha Balikpapan. Hak Cipta Dilindungi.</p>
+        <p class="text-[0.7rem] text-gold-300/80 font-arabic">مَنْ سَلَكَ طَرِيقًا يَلْتَمِسُ فِيهِ عِلْمًا سَهَّلَ اللَّهُ لَهُ بِهِ طَرِيقًا إِلَى الْجَنَّةِ</p>
+      </div>
+
+    </div>
+  </footer>
+
+  <!-- FLOATING BACK TO TOP BUTTON -->
+  <button id="backToTopBtn" onclick="scrollToTop()" class="fixed bottom-6 right-6 z-[990] w-12 h-12 rounded-2xl bg-emerald-800 text-gold-300 border border-gold-400/40 shadow-2xl flex items-center justify-center text-lg opacity-0 pointer-events-none hover:bg-gold-400 hover:text-emerald-950 transition-all duration-300">
+    <i class="fas fa-arrow-up"></i>
+  </button>
+
+
+  <!-- ==========================================================================
+       JAVASCRIPT DYNAMIC ENGINE & ADMIN LOGIC
+       ========================================================================== -->
+  <script>
+    // GLOBAL STATE
+    let allNews = [];
+    let filteredNews = [];
+    let tickerList = [];
+    let agendaList = [];
+    let currentPage = 1;
+    const itemsPerPage = 6;
+    let currentCategory = 'all';
+    let currentSort = 'newest';
+    let viewMode = 'grid';
+    let currentModalArticle = null;
+    let isSpeaking = false;
+    let currentFontSize = 16;
+    let isAdminMode = false;
+    let bookmarkedIds = JSON.parse(localStorage.getItem('bairuha_bookmarks') || '[]');
+
+    // INITIALIZATION
+    document.addEventListener('DOMContentLoaded', () => {
+      initAdminState();
+      initDataSubscriptions();
+      setupScrollEffects();
+      setupMobileDrawer();
+      setupSecretClickTrigger();
+      setupImagePreviewHandler();
+    });
+
+    // 1. ADMIN AUTH STATE
+    function initAdminState() {
+      const sessionToken = sessionStorage.getItem('bairuha_admin_session');
+      if (sessionToken === 'active') {
+        isAdminMode = true;
+      }
+      updateAdminUIState();
+    }
+
+    function updateAdminUIState() {
+      const badge = document.getElementById('adminFloatingBadge');
+      if (badge) {
+        if (isAdminMode) badge.classList.remove('hidden');
+        else badge.classList.add('hidden');
+      }
+
+      document.querySelectorAll('.admin-only').forEach(el => {
+        if (isAdminMode) el.classList.remove('hidden');
+        else el.classList.add('hidden');
+      });
+
+      document.querySelectorAll('.admin-hidden').forEach(el => {
+        if (isAdminMode) el.classList.add('hidden');
+        else el.classList.remove('hidden');
+      });
+    }
+
+    function openMasterKeyAuthModal() {
+      if (isAdminMode) {
+        showToast('🔑 Mode Admin sudah aktif!');
+        openAdminNewsBuilderModal();
+        return;
+      }
+      const modal = document.getElementById('masterKeyAuthModal');
+      const input = document.getElementById('masterKeyInput');
+      const err = document.getElementById('masterKeyErrorMsg');
+      if (err) err.classList.add('hidden');
+      if (input) input.value = '';
+      modal.classList.remove('opacity-0', 'pointer-events-none');
+      setTimeout(() => input.focus(), 150);
+    }
+
+    function closeMasterKeyAuthModal() {
+      const modal = document.getElementById('masterKeyAuthModal');
+      modal.classList.add('opacity-0', 'pointer-events-none');
+    }
+
+    function handleMasterKeySubmit(e) {
+      e.preventDefault();
+      const inputKey = document.getElementById('masterKeyInput').value;
+      const err = document.getElementById('masterKeyErrorMsg');
+
+      if (verifyMasterKey(inputKey)) {
+        isAdminMode = true;
+        sessionStorage.setItem('bairuha_admin_session', 'active');
+        closeMasterKeyAuthModal();
+        updateAdminUIState();
+        showToast('🎉 Master Key Valid! Mode Admin Aktif.');
+        renderNews();
+      } else {
+        if (err) err.classList.remove('hidden');
+      }
+    }
+
+    function logoutAdmin() {
+      sessionStorage.removeItem('bairuha_admin_session');
+      isAdminMode = false;
+      updateAdminUIState();
+      showToast('🔑 Sesi Admin telah keluar.');
+      renderNews();
+    }
+
+    // 2. DATA SUBSCRIPTIONS (BERITA, TICKER, AGENDA, CONFIG)
+    function initDataSubscriptions() {
+      // Subscribe Berita
+      subscribeSectionData('berita', (items) => {
+        allNews = items || [];
+        filterNews();
+        renderAdminPostList();
+      });
+
+      // Subscribe Marquee Running Ticker
+      subscribeSectionData('news_ticker', (items) => {
+        tickerList = items || [];
+        renderTickerMarquee();
+        renderAdminTickerList();
+      });
+
+      // Subscribe Agenda
+      subscribeSectionData('agenda', (items) => {
+        agendaList = items || [];
+        renderAgendaWidget();
+        renderAdminAgendaList();
+      });
+
+      // Subscribe Layout Config
+      subscribeSectionData('news_layout_cfg', (items) => {
+        if (items && items.length > 0) {
+          const cfg = items[0];
+          if (cfg.title) document.getElementById('pageHeaderTitle').innerHTML = cfg.title;
+          if (cfg.subtitle) document.getElementById('pageHeaderSubtitle').textContent = cfg.subtitle;
+        }
+      });
+    }
+
+    // 3. RENDER BERITA & HERO SPOTLIGHT
+    function renderNews() {
+      const heroContainer = document.getElementById('heroSpotlightContainer');
+      const grid = document.getElementById('newsGrid');
+      const noResults = document.getElementById('noResults');
+
+      // Filter headline items
+      const headlineItem = allNews.find(a => a.isHeadline) || allNews[0];
+
+      // Render Hero Spotlight if item exists
+      if (headlineItem) {
+        heroContainer.innerHTML = `
+          <div class="relative rounded-3xl overflow-hidden bg-emerald-900/60 border border-gold-500/30 shadow-2xl backdrop-blur-md transition-transform hover:border-gold-400/60 duration-300">
+            <div class="grid grid-cols-1 lg:grid-cols-12 items-stretch">
+              <div class="lg:col-span-7 relative min-h-[300px] lg:min-h-[440px] overflow-hidden group cursor-pointer" onclick="openNewsModal('${headlineItem.id}')">
+                <img src="${headlineItem.image || 'images/khotmil_quran.png'}" alt="${headlineItem.title}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700">
+                <div class="absolute inset-0 bg-gradient-to-t from-emerald-950 via-emerald-950/40 to-transparent lg:bg-gradient-to-r lg:from-transparent lg:via-emerald-950/40 lg:to-emerald-950"></div>
+                <div class="absolute top-4 left-4 flex flex-wrap gap-2 z-10">
+                  <span class="bg-gradient-to-r from-gold-500 to-gold-600 text-emerald-950 text-xs font-extrabold px-3 py-1.5 rounded-full shadow-lg">
+                    <i class="fas fa-crown"></i> HEADLINE UTAMA
+                  </span>
+                  <span class="bg-emerald-800/90 backdrop-blur-md text-emerald-100 text-xs font-semibold px-3 py-1.5 rounded-full border border-emerald-700">
+                    ${headlineItem.category}
+                  </span>
+                </div>
+              </div>
+
+              <div class="lg:col-span-5 p-6 sm:p-8 lg:p-10 flex flex-col justify-between bg-gradient-to-br from-emerald-950 via-emerald-900 to-emerald-950">
+                <div>
+                  <div class="flex items-center gap-4 text-xs text-gold-300/90 font-medium mb-3">
+                    <span><i class="far fa-calendar-alt text-gold-400 mr-1.5"></i> ${headlineItem.date || 'Terbaru'}</span>
+                    <span>•</span>
+                    <span><i class="far fa-clock text-gold-400 mr-1.5"></i> ${headlineItem.readTime || '3 min'}</span>
+                  </div>
+
+                  <h2 class="text-xl sm:text-2xl lg:text-3xl font-extrabold text-white leading-tight mb-4 hover:text-gold-300 cursor-pointer transition-colors" onclick="openNewsModal('${headlineItem.id}')">
+                    ${headlineItem.title}
+                  </h2>
+
+                  <p class="text-emerald-100/80 text-sm sm:text-base leading-relaxed line-clamp-3 mb-6 font-light">
+                    ${headlineItem.excerpt}
+                  </p>
+                </div>
+
+                <div class="pt-6 border-t border-emerald-800/80 flex items-center justify-between gap-4">
+                  <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 rounded-full bg-gradient-to-br from-gold-400 to-gold-600 flex items-center justify-center text-emerald-950 font-bold text-sm shadow-md">
+                      ${headlineItem.authorAvatar || 'TM'}
+                    </div>
+                    <div>
+                      <div class="text-xs font-bold text-white">${headlineItem.author || 'Tim Media'}</div>
+                      <div class="text-[0.7rem] text-emerald-300">Humas Ponpes</div>
+                    </div>
+                  </div>
+
+                  <button onclick="openNewsModal('${headlineItem.id}')" class="btn-shimmer bg-gradient-to-r from-gold-400 to-gold-500 hover:from-gold-300 hover:to-gold-400 text-emerald-950 text-xs font-extrabold px-5 py-2.5 rounded-xl shadow-lg transition-all flex items-center gap-2">
+                    Baca Artikel <i class="fas fa-arrow-right"></i>
+                  </button>
+                </div>
+
+              </div>
+            </div>
+          </div>
+        `;
+      } else {
+        // Welcome Empty Banner when NO news exists
+        heroContainer.innerHTML = `
+          <div class="bg-emerald-900/50 border border-gold-500/30 rounded-3xl p-8 sm:p-12 text-center backdrop-blur-md">
+            <div class="w-16 h-16 rounded-2xl bg-gold-400/20 text-gold-300 border border-gold-400/40 flex items-center justify-center text-2xl mx-auto mb-4">
+              <i class="fas fa-mosque"></i>
+            </div>
+            <h2 class="text-2xl sm:text-3xl font-extrabold text-white mb-2">Selamat Datang di Portal Berita Bairuha</h2>
+            <p class="text-emerald-200 text-sm max-w-xl mx-auto mb-6">
+              Saat ini belum ada artikel yang dipublikasikan. Silakan masuk sebagai Admin menggunakan Token Master Key untuk memposting warta dan berita pesantren pertama!
+            </p>
+            ${isAdminMode ? `
+              <button onclick="openNewsFormModal()" class="bg-gradient-to-r from-gold-400 to-gold-500 text-emerald-950 font-extrabold text-xs px-6 py-3 rounded-xl shadow-lg hover:scale-105 transition-all btn-shimmer">
+                <i class="fas fa-plus mr-1.5"></i> Post Berita Sekarang
+              </button>
+            ` : `
+              <button onclick="openMasterKeyAuthModal()" class="bg-white/10 hover:bg-gold-400 hover:text-emerald-950 text-white font-bold text-xs px-6 py-3 rounded-xl transition-all">
+                <i class="fas fa-key mr-1.5"></i> Login Master Key Admin
+              </button>
+            `}
+          </div>
+        `;
+      }
+
+      // Render Grid Items
+      if (filteredNews.length === 0) {
+        grid.style.display = 'none';
+        noResults.classList.remove('hidden');
+        document.getElementById('paginationContainer').style.display = 'none';
+        renderPopularWidget();
+        return;
+      }
+
+      grid.style.display = viewMode === 'grid' ? 'grid' : 'block';
+      noResults.classList.add('hidden');
+      document.getElementById('paginationContainer').style.display = 'flex';
+
+      const startIndex = (currentPage - 1) * itemsPerPage;
+      const paginatedNews = filteredNews.slice(startIndex, startIndex + itemsPerPage);
+
+      if (viewMode === 'grid') {
+        grid.className = "grid grid-cols-1 sm:grid-cols-2 gap-6";
+      } else {
+        grid.className = "space-y-6";
+      }
+
+      grid.innerHTML = '';
+
+      paginatedNews.forEach((article) => {
+        const isSaved = bookmarkedIds.includes(article.id);
+        const card = document.createElement('div');
+
+        if (viewMode === 'grid') {
+          card.className = "bg-white rounded-3xl overflow-hidden border border-gray-200/80 shadow-sm hover:shadow-xl hover:-translate-y-1.5 transition-all duration-300 flex flex-col group relative";
+          card.innerHTML = `
+            ${isAdminMode ? `
+              <div class="absolute top-3 left-3 z-20 flex gap-1 bg-emerald-950/80 p-1 rounded-xl backdrop-blur-md">
+                <button onclick="editNewsPost('${article.id}')" class="w-7 h-7 bg-amber-500 text-white rounded-lg text-xs flex items-center justify-center hover:bg-amber-600" title="Edit Berita"><i class="fas fa-edit"></i></button>
+                <button onclick="deleteNewsPost('${article.id}')" class="w-7 h-7 bg-red-600 text-white rounded-lg text-xs flex items-center justify-center hover:bg-red-700" title="Hapus Berita"><i class="fas fa-trash"></i></button>
+              </div>
+            ` : ''}
+
+            <div class="relative h-48 sm:h-52 overflow-hidden cursor-pointer" onclick="openNewsModal('${article.id}')">
+              <img src="${article.image || 'images/khotmil_quran.png'}" alt="${article.title}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+              <div class="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent"></div>
+              
+              <span class="absolute ${isAdminMode ? 'top-12' : 'top-3'} left-3 bg-emerald-800 text-white border-emerald-700 text-[0.68rem] font-extrabold px-3 py-1 rounded-full shadow-sm">
+                ${article.category}
+              </span>
+
+              <button onclick="event.stopPropagation(); toggleBookmark(this, '${article.id}')" class="absolute top-3 right-3 w-8 h-8 rounded-full bg-white/80 backdrop-blur-md text-gray-700 hover:text-gold-500 flex items-center justify-center transition-all bookmark-btn ${isSaved ? 'saved' : ''}">
+                <i class="${isSaved ? 'fas text-gold-500' : 'far'} fa-bookmark"></i>
+              </button>
+            </div>
+
+            <div class="p-5 flex-grow flex flex-col justify-between">
+              <div>
+                <h3 class="text-base font-bold text-gray-900 group-hover:text-emerald-800 transition-colors line-clamp-2 mb-2 leading-snug cursor-pointer" onclick="openNewsModal('${article.id}')">
+                  ${article.title}
+                </h3>
+                <p class="text-xs text-gray-600 line-clamp-3 leading-relaxed mb-4">
+                  ${article.excerpt}
+                </p>
+              </div>
+
+              <div class="pt-4 border-t border-gray-100 flex items-center justify-between">
+                <div class="flex items-center gap-2">
+                  <div class="w-7 h-7 rounded-full bg-emerald-800 text-gold-300 font-bold text-[0.65rem] flex items-center justify-center shadow-sm">
+                    ${article.authorAvatar || 'TM'}
+                  </div>
+                  <span class="text-[0.72rem] font-semibold text-gray-700 truncate max-w-[120px]">${article.author || 'Tim Media'}</span>
+                </div>
+
+                <button onclick="openNewsModal('${article.id}')" class="text-xs font-bold text-emerald-700 hover:text-emerald-950 flex items-center gap-1 group-hover:translate-x-1 transition-transform">
+                  Baca <i class="fas fa-chevron-right text-[0.65rem]"></i>
+                </button>
+              </div>
+            </div>
+          `;
+        } else {
+          card.className = "bg-white rounded-3xl overflow-hidden border border-gray-200/80 shadow-sm hover:shadow-lg transition-all p-4 sm:p-5 flex flex-col sm:flex-row gap-5 group relative";
+          card.innerHTML = `
+            <div class="sm:w-48 h-44 sm:h-auto rounded-2xl overflow-hidden relative shrink-0 cursor-pointer" onclick="openNewsModal('${article.id}')">
+              <img src="${article.image || 'images/khotmil_quran.png'}" alt="${article.title}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+              <span class="absolute top-2 left-2 bg-emerald-800 text-white border text-[0.65rem] font-extrabold px-2.5 py-0.5 rounded-full">
+                ${article.category}
+              </span>
+            </div>
+
+            <div class="flex-grow flex flex-col justify-between">
+              <div>
+                <div class="flex items-center gap-3 text-xs text-gray-400 font-medium mb-1.5">
+                  <span><i class="far fa-calendar-alt text-emerald-600 mr-1"></i> ${article.date}</span>
+                </div>
+
+                <h3 class="text-lg font-extrabold text-gray-900 group-hover:text-emerald-800 transition-colors mb-2 cursor-pointer" onclick="openNewsModal('${article.id}')">
+                  ${article.title}
+                </h3>
+
+                <p class="text-xs text-gray-600 line-clamp-2 leading-relaxed mb-3">
+                  ${article.excerpt}
+                </p>
+              </div>
+
+              <div class="flex items-center justify-between pt-3 border-t border-gray-100">
+                <span class="text-xs font-semibold text-gray-600"><i class="fas fa-user-edit text-emerald-700 mr-1"></i> ${article.author}</span>
+                
+                <div class="flex items-center gap-2">
+                  ${isAdminMode ? `
+                    <button onclick="editNewsPost('${article.id}')" class="px-3 py-1.5 bg-amber-500 text-white rounded-xl text-xs font-bold">Edit</button>
+                    <button onclick="deleteNewsPost('${article.id}')" class="px-3 py-1.5 bg-red-600 text-white rounded-xl text-xs font-bold">Hapus</button>
+                  ` : ''}
+                  <button onclick="openNewsModal('${article.id}')" class="btn-shimmer bg-emerald-800 hover:bg-emerald-900 text-white font-bold text-xs px-4 py-2 rounded-xl transition-all flex items-center gap-1.5">
+                    Selengkapnya <i class="fas fa-arrow-right text-[0.65rem]"></i>
+                  </button>
+                </div>
+              </div>
+            </div>
+          `;
+        }
+
+        grid.appendChild(card);
+      });
+
+      renderPagination();
+      renderPopularWidget();
+    }
+
+    // 4. RENDER MARQUEE & AGENDA WIDGET
+    function renderTickerMarquee() {
+      const container = document.getElementById('marqueeContainer');
+      if (!container) return;
+
+      const itemsToDisplay = tickerList.length > 0 ? tickerList : [
+        { text: "Selamat Datang di Portal Berita Resmi Pondok Pesantren Bairuha Balikpapan" },
+        { text: "Pendaftaran PPDB 2026/2027 Gelombang II Resmi Dibuka!" }
+      ];
+
+      const html = itemsToDisplay.map(t => `
+        <span>✨ <strong class="text-gold-300">INFO:</strong> ${t.text}</span>
+      `).join('');
+
+      // Duplicate for seamless loop
+      container.innerHTML = html + html;
+    }
+
+    function renderAgendaWidget() {
+      const container = document.getElementById('agendaWidgetContainer');
+      if (!container) return;
+
+      if (agendaList.length === 0) {
+        container.innerHTML = `<p class="text-xs text-emerald-200/60 italic text-center py-4">Belum ada agenda kegiatan.</p>`;
+        return;
+      }
+
+      container.innerHTML = agendaList.slice(0, 3).map(item => `
+        <div class="flex items-start gap-3.5 bg-emerald-900/50 border border-emerald-800 p-3 rounded-2xl hover:border-gold-400/40 transition-colors">
+          <div class="bg-gradient-to-b from-gold-400 to-gold-600 text-emerald-950 text-center rounded-xl px-3 py-1.5 shrink-0 shadow-md">
+            <span class="block text-[0.65rem] uppercase font-bold tracking-wider">${item.month || 'AGS'}</span>
+            <span class="block text-lg font-black leading-none">${item.day || '01'}</span>
+          </div>
+          <div>
+            <h4 class="text-xs font-bold text-white leading-snug hover:text-gold-300 cursor-pointer">${item.title}</h4>
+            <p class="text-[0.7rem] text-emerald-200/80 mt-1"><i class="far fa-clock mr-1"></i> ${item.timeLoc}</p>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function renderPopularWidget() {
+      const widget = document.getElementById('popularNewsWidget');
+      if (!widget) return;
+
+      if (allNews.length === 0) {
+        widget.innerHTML = `<p class="text-xs text-gray-400 italic text-center py-4">Belum ada berita populer.</p>`;
+        return;
+      }
+
+      const populars = [...allNews].slice(0, 4);
+      widget.innerHTML = populars.map((item, idx) => `
+        <div class="flex items-start gap-3 group cursor-pointer" onclick="openNewsModal('${item.id}')">
+          <div class="w-7 h-7 rounded-lg ${idx === 0 ? 'bg-amber-500 text-white font-black' : 'bg-gray-100 text-gray-600 font-bold'} flex items-center justify-center text-xs shrink-0 mt-0.5">
+            #${idx + 1}
+          </div>
+          <div class="flex-grow">
+            <h4 class="text-xs font-bold text-gray-800 group-hover:text-emerald-800 transition-colors leading-snug line-clamp-2 mb-1">
+              ${item.title}
+            </h4>
+            <div class="flex items-center gap-2 text-[0.68rem] text-gray-400">
+              <span>${item.date || 'Terbaru'}</span>
+            </div>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    // 5. FILTER & SEARCH ENGINE
+    function filterNews() {
+      const searchVal = document.getElementById('searchInput').value.toLowerCase();
+      const clearBtn = document.getElementById('clearSearchBtn');
+      const filterStatus = document.getElementById('filterStatus');
+      const filterQueryText = document.getElementById('filterQueryText');
+
+      if (searchVal.trim() !== '') clearBtn.classList.remove('hidden');
+      else clearBtn.classList.add('hidden');
+
+      filteredNews = allNews.filter(item => {
+        const matchesCategory = currentCategory === 'all' || item.category.toLowerCase() === currentCategory.toLowerCase();
+        const matchesSearch = item.title.toLowerCase().includes(searchVal) || 
+                              (item.excerpt && item.excerpt.toLowerCase().includes(searchVal)) ||
+                              (item.author && item.author.toLowerCase().includes(searchVal));
+        return matchesCategory && matchesSearch;
+      });
+
+      if (searchVal.trim() !== '' || currentCategory !== 'all') {
+        filterStatus.classList.remove('hidden');
+        filterQueryText.textContent = `"${searchVal || currentCategory}" (${filteredNews.length} berita)`;
+      } else {
+        filterStatus.classList.add('hidden');
+      }
+
+      currentPage = 1;
+      renderNews();
+    }
+
+    function filterCategory(cat, btnEl) {
+      currentCategory = cat;
+      if (btnEl) {
+        document.querySelectorAll('.category-btn').forEach(b => b.classList.remove('active'));
+        btnEl.classList.add('active');
+      }
+      filterNews();
+    }
+
+    function searchByTag(tag) {
+      const cleanTag = tag.replace('#', '');
+      document.getElementById('searchInput').value = cleanTag;
+      filterNews();
+    }
+
+    function clearSearch() {
+      document.getElementById('searchInput').value = '';
+      filterNews();
+    }
+
+    function resetFilters() {
+      document.getElementById('searchInput').value = '';
+      currentCategory = 'all';
+      document.querySelectorAll('.category-btn').forEach((b, idx) => {
+        if (idx === 0) b.classList.add('active');
+        else b.classList.remove('active');
+      });
+      filterNews();
+    }
+
+    function sortNews() {
+      currentSort = document.getElementById('sortSelect').value;
+      if (currentSort === 'newest') filteredNews.sort((a, b) => new Date(b.updatedAt || 0) - new Date(a.updatedAt || 0));
+      else if (currentSort === 'oldest') filteredNews.sort((a, b) => new Date(a.updatedAt || 0) - new Date(b.updatedAt || 0));
+      renderNews();
+    }
+
+    function setViewMode(mode) {
+      viewMode = mode;
+      const gridBtn = document.getElementById('gridViewBtn');
+      const listBtn = document.getElementById('listViewBtn');
+
+      if (mode === 'grid') {
+        gridBtn.className = "w-8 h-8 rounded-lg text-emerald-800 bg-white shadow-sm flex items-center justify-center text-xs transition-all";
+        listBtn.className = "w-8 h-8 rounded-lg text-gray-400 hover:text-gray-700 flex items-center justify-center text-xs transition-all";
+      } else {
+        listBtn.className = "w-8 h-8 rounded-lg text-emerald-800 bg-white shadow-sm flex items-center justify-center text-xs transition-all";
+        gridBtn.className = "w-8 h-8 rounded-lg text-gray-400 hover:text-gray-700 flex items-center justify-center text-xs transition-all";
+      }
+
+      renderNews();
+    }
+
+    function renderPagination() {
+      const pageNumbers = document.getElementById('pageNumbers');
+      const totalPages = Math.ceil(filteredNews.length / itemsPerPage);
+      const prevBtn = document.getElementById('prevPageBtn');
+      const nextBtn = document.getElementById('nextPageBtn');
+
+      prevBtn.disabled = currentPage === 1;
+      nextBtn.disabled = currentPage === totalPages || totalPages === 0;
+
+      pageNumbers.innerHTML = '';
+      for (let i = 1; i <= totalPages; i++) {
+        const btn = document.createElement('button');
+        btn.onclick = () => changePage(i);
+        btn.className = `w-9 h-9 rounded-xl text-xs font-bold transition-all shadow-sm ${i === currentPage ? 'bg-emerald-800 text-white font-extrabold scale-105' : 'bg-white border border-gray-200 text-gray-700 hover:bg-gray-100'}`;
+        btn.textContent = i;
+        pageNumbers.appendChild(btn);
+      }
+    }
+
+    function changePage(page) {
+      const totalPages = Math.ceil(filteredNews.length / itemsPerPage);
+      if (page >= 1 && page <= totalPages) {
+        currentPage = page;
+        renderNews();
+        document.getElementById('newsGrid').scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    }
+
+    // 6. BOOKMARK & MODAL READER LOGIC
+    function toggleBookmark(btn, id) {
+      const idx = bookmarkedIds.indexOf(id);
+      if (idx > -1) {
+        bookmarkedIds.splice(idx, 1);
+        btn.classList.remove('saved');
+        btn.innerHTML = `<i class="far fa-bookmark"></i>`;
+        showToast('Artikel dihapus dari simpanan');
+      } else {
+        bookmarkedIds.push(id);
+        btn.classList.add('saved');
+        btn.innerHTML = `<i class="fas fa-bookmark text-gold-500"></i>`;
+        showToast('Artikel berhasil disimpan!');
+      }
+      localStorage.setItem('bairuha_bookmarks', JSON.stringify(bookmarkedIds));
+    }
+
+    function openNewsModal(id) {
+      const article = allNews.find(a => String(a.id) === String(id));
+      if (!article) return;
+
+      currentModalArticle = article;
+      document.getElementById('modalCategoryBadge').textContent = article.category;
+      document.getElementById('modalReadTime').textContent = article.readTime || '3 min';
+
+      const container = document.getElementById('modalArticleContainer');
+      container.style.fontSize = `${currentFontSize}px`;
+      container.innerHTML = `
+        <div>
+          <h1 class="text-2xl sm:text-3xl font-extrabold text-emerald-950 leading-tight mb-4">
+            ${article.title}
+          </h1>
+
+          <div class="flex flex-wrap items-center justify-between gap-4 pb-6 border-b border-gray-200 mb-6">
+            <div class="flex items-center gap-3">
+              <div class="w-10 h-10 rounded-full bg-emerald-800 text-gold-300 font-bold flex items-center justify-center shadow-md">
+                ${article.authorAvatar || 'TM'}
+              </div>
+              <div>
+                <div class="text-sm font-bold text-gray-900">${article.author || 'Tim Media'}</div>
+                <div class="text-xs text-gray-500">Humas Ponpes Bairuha</div>
+              </div>
+            </div>
+
+            <div class="flex items-center gap-4 text-xs text-gray-500 font-medium">
+              <span><i class="far fa-calendar-alt text-emerald-600 mr-1.5"></i> ${article.date || 'Terbaru'}</span>
+            </div>
+          </div>
+
+          ${article.image ? `
+            <div class="rounded-2xl overflow-hidden mb-6 border border-gray-200 shadow-md">
+              <img src="${article.image}" alt="${article.title}" class="w-full h-auto max-h-[420px] object-cover">
+            </div>
+          ` : ''}
+
+          <div class="article-body space-y-4">
+            ${article.fullContent || `<p>${article.excerpt}</p>`}
+          </div>
+        </div>
+      `;
+
+      const modal = document.getElementById('newsModal');
+      const content = document.getElementById('newsModalContent');
+
+      modal.classList.remove('opacity-0', 'pointer-events-none');
+      content.classList.remove('scale-95', 'opacity-0');
+      content.classList.add('scale-100', 'opacity-100');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeNewsModal() {
+      const modal = document.getElementById('newsModal');
+      const content = document.getElementById('newsModalContent');
+      if (isSpeaking) stopSpeech();
+      content.classList.remove('scale-100', 'opacity-100');
+      content.classList.add('scale-95', 'opacity-0');
+      setTimeout(() => {
+        modal.classList.add('opacity-0', 'pointer-events-none');
+        document.body.style.overflow = '';
+      }, 200);
+    }
+
+    function toggleSpeech() {
+      if (!('speechSynthesis' in window)) { showToast('Fitur audio tidak didukung di browser ini.'); return; }
+      if (isSpeaking) {
+        stopSpeech();
+      } else {
+        if (!currentModalArticle) return;
+        const textToRead = `${currentModalArticle.title}. ${currentModalArticle.excerpt}`;
+        const utterance = new SpeechSynthesisUtterance(textToRead);
+        utterance.lang = 'id-ID';
+        utterance.rate = 0.95;
+        utterance.onend = () => stopSpeech();
+        utterance.onerror = () => stopSpeech();
+        window.speechSynthesis.speak(utterance);
+        isSpeaking = true;
+        document.getElementById('ttsText').textContent = 'Berhenti';
+        document.getElementById('ttsIcon').className = 'fas fa-stop text-red-400';
+      }
+    }
+
+    function stopSpeech() {
+      if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+      isSpeaking = false;
+      const ttsText = document.getElementById('ttsText');
+      const ttsIcon = document.getElementById('ttsIcon');
+      if (ttsText) ttsText.textContent = 'Dengarkan';
+      if (ttsIcon) ttsIcon.className = 'fas fa-volume-high';
+    }
+
+    function adjustFontSize(delta) {
+      currentFontSize = Math.min(22, Math.max(14, currentFontSize + delta));
+      const container = document.getElementById('modalArticleContainer');
+      if (container) container.style.fontSize = `${currentFontSize}px`;
+    }
+
+    function shareArticle(type) {
+      if (!currentModalArticle) return;
+      const url = window.location.href;
+      const title = encodeURIComponent(currentModalArticle.title);
+      if (type === 'wa') window.open(`https://api.whatsapp.com/send?text=${title}%20${url}`, '_blank');
+      else if (type === 'fb') window.open(`https://www.facebook.com/sharer/sharer.php?u=${url}`, '_blank');
+      else if (type === 'tw') window.open(`https://twitter.com/intent/tweet?text=${title}&url=${url}`, '_blank');
+      else if (type === 'copy') {
+        navigator.clipboard.writeText(url);
+        showToast('Link berita berhasil disalin!');
+      }
+    }
+
+    // 7. ADMIN NEWS BUILDER MODAL LOGIC & FORM SUBMISSION
+    function openAdminNewsBuilderModal(defaultTab = 'tab-posts') {
+      if (!isAdminMode) {
+        openMasterKeyAuthModal();
+        return;
+      }
+      switchAdminTab(defaultTab);
+      const modal = document.getElementById('adminNewsBuilderModal');
+      modal.classList.remove('opacity-0', 'pointer-events-none');
+    }
+
+    function closeAdminNewsBuilderModal() {
+      const modal = document.getElementById('adminNewsBuilderModal');
+      modal.classList.add('opacity-0', 'pointer-events-none');
+    }
+
+    function switchAdminTab(tabId) {
+      document.querySelectorAll('.admin-tab-btn').forEach(btn => btn.classList.remove('active'));
+      document.querySelectorAll('.admin-tab-content').forEach(c => c.classList.add('hidden'));
+
+      const btn = document.getElementById(`btn-${tabId}`);
+      const content = document.getElementById(tabId);
+      if (btn) btn.classList.add('active');
+      if (content) content.classList.remove('hidden');
+    }
+
+    function openNewsFormModal() {
+      resetNewsForm();
+      openAdminNewsBuilderModal('tab-posts');
+    }
+
+    function resetNewsForm() {
+      document.getElementById('newsForm').reset();
+      document.getElementById('newsIdInput').value = '';
+      document.getElementById('newsImagePreview').classList.add('hidden');
+      document.getElementById('newsDateInput').value = new Date().toLocaleDateString('id-ID', { day: 'numeric', month: 'long', year: 'numeric' });
+    }
+
+    function setupImagePreviewHandler() {
+      const fileInput = document.getElementById('newsFileInput');
+      const urlInput = document.getElementById('newsUrlInput');
+      const preview = document.getElementById('newsImagePreview');
+
+      if (fileInput) {
+        fileInput.addEventListener('change', async (e) => {
+          const file = e.target.files[0];
+          if (file) {
+            try {
+              showToast('🖼️ Mengompres foto...');
+              const compressed = await compressImage(file);
+              preview.src = compressed;
+              preview.classList.remove('hidden');
+              if (urlInput) urlInput.value = '';
+            } catch (err) {
+              console.error(err);
+            }
+          }
+        });
+      }
+
+      if (urlInput) {
+        urlInput.addEventListener('input', (e) => {
+          const val = e.target.value.trim();
+          if (val) {
+            preview.src = val;
+            preview.classList.remove('hidden');
+          }
+        });
+      }
+    }
+
+    // Helper Kompres Gambar
+    function compressImage(file, maxWidth = 900, maxHeight = 700, quality = 0.82) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onerror = reject;
+        reader.onload = (e) => {
+          const img = new Image();
+          img.onerror = reject;
+          img.onload = () => {
+            let width = img.width, height = img.height;
+            if (width > maxWidth || height > maxHeight) {
+              if (width / height > maxWidth / maxHeight) {
+                height = Math.round((height * maxWidth) / width);
+                width = maxWidth;
+              } else {
+                width = Math.round((width * maxHeight) / height);
+                height = maxHeight;
+              }
+            }
+            const canvas = document.createElement('canvas');
+            canvas.width = width; canvas.height = height;
+            const ctx = canvas.getContext('2d');
+            ctx.drawImage(img, 0, 0, width, height);
+            resolve(canvas.toDataURL('image/jpeg', quality));
+          };
+          img.src = e.target.result;
+        };
+        reader.readAsDataURL(file);
+      });
+    }
+
+    // SIMPAN BERITA (CREATE / UPDATE)
+    async function saveNewsPost(e) {
+      e.preventDefault();
+      const id = document.getElementById('newsIdInput').value || `berita-${Date.now()}`;
+      const title = document.getElementById('newsTitleInput').value.trim();
+      const category = document.getElementById('newsCategoryInput').value;
+      const author = document.getElementById('newsAuthorInput').value.trim();
+      const authorAvatar = document.getElementById('newsAvatarInput').value.trim();
+      const date = document.getElementById('newsDateInput').value.trim();
+      const excerpt = document.getElementById('newsExcerptInput').value.trim();
+      const fullContent = document.getElementById('newsContentInput').value.trim();
+      const isHeadline = document.getElementById('newsIsHeadline').checked;
+      const previewSrc = document.getElementById('newsImagePreview').src;
+      const urlInput = document.getElementById('newsUrlInput').value.trim();
+
+      const image = previewSrc || urlInput || 'images/khotmil_quran.png';
+
+      const postData = {
+        id, title, category, author, authorAvatar, date, excerpt, fullContent, isHeadline, image
+      };
+
+      await saveSectionItem('berita', postData);
+      showToast('✅ Berita berhasil disimpan & dipublikasikan!');
+      resetNewsForm();
+      closeAdminNewsBuilderModal();
+    }
+
+    function editNewsPost(id) {
+      const article = allNews.find(a => String(a.id) === String(id));
+      if (!article) return;
+
+      document.getElementById('newsIdInput').value = article.id;
+      document.getElementById('newsTitleInput').value = article.title || '';
+      document.getElementById('newsCategoryInput').value = article.category || 'Kegiatan Santri';
+      document.getElementById('newsAuthorInput').value = article.author || '';
+      document.getElementById('newsAvatarInput').value = article.authorAvatar || '';
+      document.getElementById('newsDateInput').value = article.date || '';
+      document.getElementById('newsExcerptInput').value = article.excerpt || '';
+      document.getElementById('newsContentInput').value = article.fullContent || '';
+      document.getElementById('newsIsHeadline').checked = article.isHeadline || false;
+
+      if (article.image) {
+        document.getElementById('newsImagePreview').src = article.image;
+        document.getElementById('newsImagePreview').classList.remove('hidden');
+      }
+
+      openAdminNewsBuilderModal('tab-posts');
+    }
+
+    async function deleteNewsPost(id) {
+      if (confirm('Apakah Anda yakin ingin menghapus berita ini?')) {
+        await deleteSectionItem('berita', id);
+        showToast('🗑️ Berita berhasil dihapus.');
+      }
+    }
+
+    function renderAdminPostList() {
+      const list = document.getElementById('adminPostList');
+      if (!list) return;
+
+      if (allNews.length === 0) {
+        list.innerHTML = `<p class="text-xs text-gray-400 italic">Belum ada berita yang tersimpan.</p>`;
+        return;
+      }
+
+      list.innerHTML = allNews.map(item => `
+        <div class="flex items-center justify-between p-3 bg-gray-50 rounded-xl border border-gray-200 text-xs">
+          <div class="flex items-center gap-3 truncate mr-2">
+            <img src="${item.image || 'images/khotmil_quran.png'}" class="w-10 h-10 rounded-lg object-cover shrink-0">
+            <div class="truncate">
+              <div class="font-bold text-gray-900 truncate">${item.title}</div>
+              <div class="text-[0.68rem] text-emerald-700 font-semibold">${item.category} • ${item.date}</div>
+            </div>
+          </div>
+          <div class="flex items-center gap-1.5 shrink-0">
+            <button onclick="editNewsPost('${item.id}')" class="px-2.5 py-1 bg-amber-500 text-white font-bold rounded-lg hover:bg-amber-600">Edit</button>
+            <button onclick="deleteNewsPost('${item.id}')" class="px-2.5 py-1 bg-red-600 text-white font-bold rounded-lg hover:bg-red-700">Hapus</button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    // SIMPAN TICKER & AGENDA
+    async function addTickerItem(e) {
+      e.preventDefault();
+      const text = document.getElementById('tickerTextInput').value.trim();
+      if (!text) return;
+      await saveSectionItem('news_ticker', { text });
+      document.getElementById('tickerTextInput').value = '';
+      showToast('📢 Ticker berhasil ditambahkan!');
+    }
+
+    async function deleteTickerItem(id) {
+      await deleteSectionItem('news_ticker', id);
+      showToast('🗑️ Ticker dihapus.');
+    }
+
+    function renderAdminTickerList() {
+      const list = document.getElementById('adminTickerList');
+      if (!list) return;
+      if (tickerList.length === 0) {
+        list.innerHTML = `<p class="text-xs text-gray-400 italic">Belum ada ticker running text.</p>`;
+        return;
+      }
+      list.innerHTML = tickerList.map(t => `
+        <div class="flex items-center justify-between p-2.5 bg-gray-50 rounded-xl text-xs">
+          <span>✨ ${t.text}</span>
+          <button onclick="deleteTickerItem('${t.id}')" class="text-red-600 font-bold px-2 py-0.5 hover:bg-red-100 rounded">Hapus</button>
+        </div>
+      `).join('');
+    }
+
+    async function saveAgendaItem(e) {
+      e.preventDefault();
+      const day = document.getElementById('agendaDayInput').value.trim();
+      const month = document.getElementById('agendaMonthInput').value.trim();
+      const title = document.getElementById('agendaTitleInput').value.trim();
+      const timeLoc = document.getElementById('agendaTimeInput').value.trim();
+
+      await saveSectionItem('agenda', { day, month, title, timeLoc });
+      document.getElementById('agendaForm').reset();
+      showToast('📅 Agenda berhasil disimpan!');
+    }
+
+    async function deleteAgendaItem(id) {
+      await deleteSectionItem('agenda', id);
+      showToast('🗑️ Agenda dihapus.');
+    }
+
+    function renderAdminAgendaList() {
+      const list = document.getElementById('adminAgendaList');
+      if (!list) return;
+      if (agendaList.length === 0) {
+        list.innerHTML = `<p class="text-xs text-gray-400 italic">Belum ada agenda pondok.</p>`;
+        return;
+      }
+      list.innerHTML = agendaList.map(a => `
+        <div class="flex items-center justify-between p-2.5 bg-gray-50 rounded-xl text-xs">
+          <div>
+            <strong>[${a.day} ${a.month}] ${a.title}</strong>
+            <div class="text-[0.68rem] text-gray-500">${a.timeLoc}</div>
+          </div>
+          <button onclick="deleteAgendaItem('${a.id}')" class="text-red-600 font-bold px-2 py-0.5 hover:bg-red-100 rounded">Hapus</button>
+        </div>
+      `).join('');
+    }
+
+    // SIMPAN LAYOUT CONFIG & TOKEN MASTER KEY
+    async function saveLayoutConfig(e) {
+      e.preventDefault();
+      const title = document.getElementById('cfgTitleInput').value.trim();
+      const subtitle = document.getElementById('cfgSubtitleInput').value.trim();
+
+      await saveSectionItem('news_layout_cfg', { id: 'main_cfg', title, subtitle });
+      showToast('🎨 Pengaturan halaman berhasil disimpan!');
+    }
+
+    function handleChangeMasterKey(e) {
+      e.preventDefault();
+      const newKey = document.getElementById('newTokenInput').value;
+      const confirmKey = document.getElementById('confirmTokenInput').value;
+
+      if (newKey !== confirmKey) {
+        showToast('⚠️ Konfirmasi Token Master Key tidak cocok!');
+        return;
+      }
+
+      updateMasterKey(newKey);
+      showToast('🔑 Token Master Key Admin berhasil diperbarui!');
+      document.getElementById('changeTokenForm').reset();
+    }
+
+    // 8. UTILITIES & TRIPLE CLICK TRIGGER
+    function setupSecretClickTrigger() {
+      const secretArea = document.getElementById('secretClickArea');
+      let count = 0, timer = null;
+      if (secretArea) {
+        secretArea.addEventListener('click', () => {
+          count++;
+          clearTimeout(timer);
+          if (count >= 3) {
+            count = 0;
+            openMasterKeyAuthModal();
+          } else {
+            timer = setTimeout(() => count = 0, 1200);
+          }
+        });
+      }
+    }
+
+    function subscribeNewsletter(e) {
+      e.preventDefault();
+      showToast('Jazakallah Khair! Terima kasih telah berlangganan.');
+      e.target.reset();
+    }
+
+    function showToast(msg) {
+      const toast = document.createElement('div');
+      toast.className = 'fixed bottom-6 right-6 bg-emerald-950 text-white px-5 py-3.5 rounded-2xl border border-gold-400 shadow-2xl z-[3500] flex items-center gap-3 text-xs font-semibold animate-bounce';
+      toast.innerHTML = `<i class="fas fa-check-circle text-gold-400 text-lg"></i> <span>${msg}</span>`;
+      document.body.appendChild(toast);
+      setTimeout(() => {
+        toast.style.opacity = '0';
+        toast.style.transform = 'translateY(10px)';
+        toast.style.transition = 'all 0.3s ease';
+        setTimeout(() => toast.remove(), 300);
+      }, 3500);
+    }
+
+    function setupScrollEffects() {
+      const mainNav = document.getElementById('mainNav');
+      const progressBar = document.getElementById('scrollProgress');
+      const backToTopBtn = document.getElementById('backToTopBtn');
+
+      window.addEventListener('scroll', () => {
+        const scrollTop = window.scrollY;
+        const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+        const scrolled = (scrollTop / docHeight) * 100;
+        if (progressBar) progressBar.style.width = `${scrolled}%`;
+
+        if (scrollTop > 60) mainNav.classList.add('scrolled');
+        else mainNav.classList.remove('scrolled');
+
+        if (scrollTop > 400) backToTopBtn.classList.remove('opacity-0', 'pointer-events-none');
+        else backToTopBtn.classList.add('opacity-0', 'pointer-events-none');
+      });
+    }
+
+    function scrollToTop() {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function setupMobileDrawer() {
+      const hamburgerBtn = document.getElementById('hamburgerBtn');
+      const closeMobileDrawerBtn = document.getElementById('closeMobileDrawerBtn');
+      const mobileDrawer = document.getElementById('mobileDrawer');
+      const drawerOverlay = document.getElementById('drawerOverlay');
+
+      function openDrawer() {
+        mobileDrawer.classList.remove('translate-x-full', 'opacity-0', 'pointer-events-none');
+        drawerOverlay.classList.add('active');
+        document.body.style.overflow = 'hidden';
+      }
+
+      function closeDrawer() {
+        mobileDrawer.classList.add('translate-x-full', 'opacity-0', 'pointer-events-none');
+        drawerOverlay.classList.remove('active');
+        document.body.style.overflow = '';
+      }
+
+      if (hamburgerBtn) hamburgerBtn.addEventListener('click', openDrawer);
+      if (closeMobileDrawerBtn) closeMobileDrawerBtn.addEventListener('click', closeDrawer);
+      if (drawerOverlay) drawerOverlay.addEventListener('click', closeDrawer);
+
+      document.querySelectorAll('.mobile-nav-link').forEach(link => {
+        link.addEventListener('click', closeDrawer);
+      });
+    }
+  </script>
+</body>
+</html>
